@@ -2,17 +2,51 @@
 
 namespace App\Controller;
 
+use App\Entity\Utilisateur;
+use App\Form\UtilisateurType;
+use App\Service\FlashMessageHelperInterface;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class UtilisateurController extends AbstractController
 {
-    #[Route('/utilisateur', name: 'app_utilisateur')]
+    #[Route('/accueil', name: 'accueil')]
     public function index(): Response
     {
-        return $this->render('utilisateur/index.html.twig', [
+        return $this->render('utilisateur/accueil.html.twig', [
             'controller_name' => 'UtilisateurController',
         ]);
+    }
+
+    #[Route('/', name: 'default')]
+    public function default(): Response
+    {
+        return $this->index();
+    }
+
+    #[Route('/inscription', name: 'inscription',methods: ['GET','POST'])]
+    public function inscription(Request $request,
+                                EntityManagerInterface $entityManager,FlashMessageHelperInterface $flashMessageHelper):Response{
+
+        $utilisateur = new Utilisateur();
+        $form = $this->createForm(UtilisateurType::class,$utilisateur,['method'=>'POST','action'=>$this->generateUrl('inscription')]);
+
+        //Traitement du formulaire
+        $form->handleRequest($request);
+        if($form->isSubmitted() && $form->isValid()) {
+            // À ce stade, le formulaire et ses données sont valides
+            // L'objet "Exemple" a été mis à jour avec les données, il ne reste plus qu'à le sauvegarder
+            $entityManager->persist($utilisateur);
+            $entityManager->flush();
+
+            //On redirige vers la page suivante
+            return $this->redirectToRoute('accueil');
+        }
+        $flashMessageHelper->addFormErrorsAsFlash($form);
+
+        return $this->render('utilisateur/inscription.html.twig',["form"=>$form]);
     }
 }
