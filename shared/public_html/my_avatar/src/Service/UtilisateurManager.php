@@ -56,6 +56,7 @@ class UtilisateurManager implements UtilisateurManagerInterface
             //On la déplace vers son dossier de destination
             $photoFile->move($this->photo_path, $fileName);
             //On met à jour l'attribut "nomPhotoProfil" de l'utilisateur
+            $user->setProfilePictureName($fileName);
         }
     }
 
