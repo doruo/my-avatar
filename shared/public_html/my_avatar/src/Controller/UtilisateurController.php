@@ -55,7 +55,13 @@ final class UtilisateurController extends AbstractController
     #[Route('/avatar/{hash}', name: 'photoHash',methods: ['GET'])]
     public function photoHash(string $hash, UtilisateurRepository $utilisateurRepository, FlashMessageHelperInterface $flashMessageHelper):Response{
         $user = $utilisateurRepository->findOneBy(['profilePictureName'=> $hash]);
-        $fileName = !is_null($user) ? $user->getProfilePictureName() : "DEFAULT"; // TODO: get default fileName path
+
+        if($user !== null) {
+            $fileName = $user->getProfilePictureName();
+        }else {
+            $flashMessageHelper->addFlash('error','Failed to find user');
+            $fileName = "DEFAULT"; 
+        }
 
         return new BinaryFileResponse($fileName);
     }

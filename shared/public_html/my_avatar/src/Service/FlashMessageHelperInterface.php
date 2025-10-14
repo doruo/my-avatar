@@ -5,6 +5,7 @@ namespace App\Service;
 use Symfony\Component\Form\FormInterface;
 
 interface FlashMessageHelperInterface
-{
-    public function addFormErrorsAsFlash(FormInterface $form) : void;
+{    
+    function addFlash(string $type, string $message) : void;
+    function addFormErrorsAsFlash(FormInterface $form) : void;
 }
