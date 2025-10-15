@@ -6,6 +6,7 @@ use App\Entity\Utilisateur;
 use App\Form\UtilisateurType;
 use App\Repository\UtilisateurRepository;
 use App\Service\FlashMessageHelperInterface;
+use App\Service\UtilisateurManagerInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -18,7 +19,7 @@ final class UtilisateurController extends AbstractController
     #[Route('/accueil', name: 'accueil')]
     public function index(): Response
     {
-        return $this->render('utilisateur/accueil.html.twig', [
+        return $this->render('accueil.html.twig', [
             'controller_name' => 'UtilisateurController',
         ]);
     }
@@ -31,7 +32,8 @@ final class UtilisateurController extends AbstractController
 
     #[Route('/inscription', name: 'inscription',methods: ['GET','POST'])]
     public function inscription(Request $request,
-                                EntityManagerInterface $entityManager,FlashMessageHelperInterface $flashMessageHelper):Response{
+                                EntityManagerInterface $entityManager,FlashMessageHelperInterface $flashMessageHelper,
+                                UtilisateurManagerInterface $utilisateurManager):Response{
 
         $utilisateur = new Utilisateur();
         $form = $this->createForm(UtilisateurType::class,$utilisateur,['method'=>'POST','action'=>$this->generateUrl('inscription')]);
@@ -39,10 +41,10 @@ final class UtilisateurController extends AbstractController
         //Traitement du formulaire
         $form->handleRequest($request);
         if($form->isSubmitted() && $form->isValid()) {
-            // À ce stade, le formulaire et ses données sont valides
-            // L'objet "Exemple" a été mis à jour avec les données, il ne reste plus qu'à le sauvegarder
-            $entityManager->persist($utilisateur);
-            $entityManager->flush();
+
+            $utilisateurManager->processNewUser($utilisateur,$form["plainPassword"]->getData(),$form["fichierPhotoProfil"]->getData());
+
+            $flashMessageHelper->addFlash("success","Votre compte à bien été crée");
 
             //On redirige vers la page suivante
             return $this->redirectToRoute('accueil');
