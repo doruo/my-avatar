@@ -17,6 +17,9 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 final class UtilisateurController extends AbstractController
 {
+    public function __construct(
+        private readonly FlashMessageHelperInterface $flashMessageHelper,
+    ){}
     #[Route('/accueil', name: 'accueil')]
     public function index(): Response
     {
@@ -32,10 +35,12 @@ final class UtilisateurController extends AbstractController
     }
 
     #[Route('/inscription', name: 'inscription',methods: ['GET','POST'])]
-    public function inscription(Request $request,
-                                EntityManagerInterface $entityManager,FlashMessageHelperInterface $flashMessageHelper,
-                                UtilisateurManagerInterface $utilisateurManager):Response{
-
+    public function inscription(
+        Request $request,
+        EntityManagerInterface $entityManager,
+        UtilisateurManagerInterface $utilisateurManager
+    ):Response
+    {
         $utilisateur = new Utilisateur();
         $form = $this->createForm(UtilisateurType::class,$utilisateur,['method'=>'POST','action'=>$this->generateUrl('inscription')]);
 
@@ -44,13 +49,12 @@ final class UtilisateurController extends AbstractController
         if($form->isSubmitted() && $form->isValid()) {
 
             $utilisateurManager->processNewUser($utilisateur,$form["plainPassword"]->getData(),$form["fichierPhotoProfil"]->getData());
-
-            $flashMessageHelper->addFlash("success","Votre compte à bien été crée");
+            $this->flashMessageHelper->addFlash("success","Votre compte à bien été crée");
 
             //On redirige vers la page suivante
             return $this->redirectToRoute('accueil');
         }
-        $flashMessageHelper->addFormErrorsAsFlash($form);
+        $this->flashMessageHelper->addFormErrorsAsFlash($form);
 
         return $this->render('utilisateur/inscription.html.twig',["form"=>$form]);
     }
@@ -65,11 +69,11 @@ final class UtilisateurController extends AbstractController
     }
 
     #[Route('/avatar/{hash}', name: 'photoHash',methods: ['GET'])]
-    public function photoHash(string $hash, UtilisateurRepository $utilisateurRepository, FlashMessageHelperInterface $flashMessageHelper):Response{
+    public function photoHash(string $hash, UtilisateurRepository $utilisateurRepository):Response{
         $user = $utilisateurRepository->findOneBy(['profilePictureName'=> $hash]);
         if ($user !== null) $fileName = $user->getProfilePictureName();
         else {
-            $flashMessageHelper->addFlash('error','Failed to find user');
+            $this->flashMessageHelper->addFlash('error','Failed to find user');
             $fileName = "DEFAULT"; 
         }
         return new BinaryFileResponse($fileName);
