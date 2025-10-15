@@ -6,7 +6,7 @@ use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\Flash\FlashBagInterface;
 
-class FlashMessageHelper implements FlashMessageHelperInterface
+final readonly class FlashMessageHelper implements FlashMessageHelperInterface
 {
     public function __construct(private RequestStack $requestStack){}
 

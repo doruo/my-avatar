@@ -8,15 +8,15 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
-class UtilisateurManager implements UtilisateurManagerInterface
+final readonly class UtilisateurManager implements UtilisateurManagerInterface
 {
     public function __construct(
         //Injection du paramètre dossier_photo_profil
-        #[Autowire('%dossier_photo_profil%')] private readonly string $photo_path,
+        #[Autowire('%dossier_photo_profil%')] private string $photo_path,
         //Injection du service UserPasswordHasherInterface
-        private readonly UserPasswordHasherInterface                  $passwordHasher,
-        private readonly EntityManagerInterface                       $entityManager,
-        private readonly UtilisateurRepository                        $utilisateurRepository,
+        private UserPasswordHasherInterface                  $passwordHasher,
+        private EntityManagerInterface                       $entityManager,
+        private UtilisateurRepository                        $utilisateurRepository,
     ) {}
 
     /**
