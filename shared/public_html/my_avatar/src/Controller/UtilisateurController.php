@@ -22,15 +22,13 @@ final class UtilisateurController extends AbstractController
     #[Route('/', name: 'default', methods: ['GET'])]
     public function default(): Response
     {
-        return $this->index();
+        return $this->redirectToRoute('accueil');
     }
 
     #[Route('/accueil', name: 'accueil', methods: ['GET'])]
     public function index(): Response
     {
-        return $this->render('accueil.html.twig', [
-            'controller_name' => 'UtilisateurController',
-        ]);
+        return $this->render('accueil.html.twig');
     }
 
     #[Route('/inscription', name: 'inscription', methods: ['GET','POST'])]
@@ -58,5 +56,17 @@ final class UtilisateurController extends AbstractController
         return $this->render('utilisateur/connexion.html.twig', [
             'lastUsername' => $authenticationUtils->getLastUsername()
         ]);
+    }
+
+    #[Route('/utilisateurs/{login}', name: 'pagePerso', methods: ['GET'])]
+    public function pagePerso(string $login): Response
+    {
+        $utilisateur = $this->getUser();
+        // Cas utilisateur inexistant
+        if ($utilisateur === null) {
+            $this->addFlash("error","Vous n'êtes pas connecté(e)");
+            return $this->redirectToRoute("accueil");
+        }
+        return $this->render('utilisateur/page_perso.html.twig', ['login' => $login,]);
     }
 }
