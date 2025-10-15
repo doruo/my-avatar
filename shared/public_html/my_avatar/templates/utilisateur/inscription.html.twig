@@ -3,34 +3,30 @@
 {% block page_title %}Inscription{% endblock %}
 
 {% block page_content %}
-    {{ form_start(form, {'attr': {'class': 'mx-auto mt-4 p-4 border rounded shadow-sm bg-light', 'style': 'max-width:600px;'}}) }} <fieldset> <legend class="text-center mb-4">Inscription</legend>
+    {{ form_start(form, {'attr': {'class': 'mx-auto mt-4 p-4 border rounded shadow-sm bg-light', 'style': 'max-width:600px;'}}) }}
+    <fieldset>
+        <legend class="text-center mb-4">Inscription</legend>
 
     <div class="mb-3">
-        {{ form_label(form.login, 'Votre login :', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_label(form.login, 'Login :', {'label_attr': {'class': 'form-label'}}) }}
         <p class="form-text">Entre 4 et 20 caractères</p>
         {{ form_widget(form.login, {'attr': {'class': 'form-control'}}) }}
     </div>
 
     <div class="mb-3">
-        {{ form_label(form.plainPassword, 'Votre mot de passe :', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_label(form.plainPassword, 'Mot de passe :', {'label_attr': {'class': 'form-label'}}) }}
         <p class="form-text">Entre 8 et 30 caractères, au moins une minuscule, une majuscule et un nombre</p>
         {{ form_widget(form.plainPassword, {'attr': {'class': 'form-control'}}) }}
     </div>
 
     <div class="mb-3">
-        {{ form_label(form.adresseEmail, 'Votre email :', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_label(form.adresseEmail, 'Email :', {'label_attr': {'class': 'form-label'}}) }}
         {{ form_widget(form.adresseEmail, {'attr': {'class': 'form-control'}}) }}
     </div>
 
     <div class="mb-3">
-        {{ form_label(form.fichierPhotoProfil, 'Votre photo de profil : (optionnel)', {'label_attr': {'class': 'form-label'}}) }}
-        {{ form_widget(form.fichierPhotoProfil, {
-            'required' : '',
-            'attr' : {
-                'class': 'form-control',
-                'accept' : 'image/png, image/jpeg'
-            }
-        }) }}
+        {{ form_label(form.fichierPhotoProfil, 'Photo de profil : (optionnel)', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.fichierPhotoProfil, {'attr' : {'class': 'form-control'}}) }}
     </div>
 
     <div class="d-grid">

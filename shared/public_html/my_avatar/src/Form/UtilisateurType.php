@@ -22,34 +22,42 @@ class UtilisateurType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('login', TextType::class)
+            ->add('login',TextType::class,
+                [
+                    "mapped" => false,
+                    "constraints" => [
+                        new Length(min: 4,max:200,
+                            minMessage: 'Il faut au moins 4 caractères!', maxMessage:'Il faut moins de 200 caractères!'),
+                    ]
+                ])
+            ->add('plainPassword',PasswordType::class,
+                [
+                    "mapped" => false,
+                    "constraints" => [
+                        new NotBlank(),
+                        new NotNull(),
+                        new Length(min:8, max:30, minMessage:"Il faut au moins 8 caractères!",maxMessage:"Il faut moins de 30 caractères!"),
+                        new Regex(pattern : '#^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d\w\W]{8,30}$#',
+                            message : 'Format non respecté'),
+
+                    ]
+                ])
             ->add('adresseEmail',EmailType::class)
-            ->add('plainPassword',PasswordType::class,[
-                "mapped" => false,
-                //Les assertions
+            ->add('fichierPhotoProfil', FileType::class,[
+                "mapped"=> false,
+                'required' => false,
+                'attr' => [
+                    'accept' => 'image/jpg, image/png, image/jpeg'
+                ],
                 "constraints" => [
-                    new NotBlank(),
-                    new NotNull(),
-                    new Length(['min'=>8,'max'=>30,'minMessage'=>'votre mot de passe doit faire au moins 8 caractères',
-                        'maxMessage'=>'votre mot de passe doit faire au maximum 30 caractères']),
-                    new Regex([
-                        'pattern' => '#^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d\w\W]{8,30}$#',
-                        'message' => 'votre mot de passe doit contenir au moins une minuscule, une majuscule et un chiffre'
-                    ])
-                ]
-            ])
-            ->add('fichierPhotoProfil',FileType::class,[
-                "mapped" => false,
-                //Les assertions
-                "constraints" => [
-                    new File(maxSize : '10M', extensions : ['jpg','png','jpeg'],
-                        maxSizeMessage: 'Votre image doit faire 10Mo au maximum',
-                        extensionsMessage: 'Votre image doit être dans une des extentions suivantes : jpg , png , jpeg')
-                ]
+                    new File(maxSize:"10M",maxSizeMessage:"Taille de fichier 10Mo dépassée.",extensions:["jpg","png","jpeg"],extensionsMessage:"Format de fichier doit etre jpg ou png."),
+                ],
             ])
             ->add('inscription',SubmitType::class)
         ;
     }
+
+
 
     public function configureOptions(OptionsResolver $resolver): void
     {
