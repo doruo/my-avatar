@@ -52,11 +52,4 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
         //On met à jour l'attribut "password" de l'utilisateur
         $user->setPassword($hashed);
     }
-
-    /**
-    * @return Utilisateur[] Returns an array of all Utilisateur objects
-    */
-    public function findAll(): array {
-        return $this->utilisateurRepository->findAll();
-    }
 }
