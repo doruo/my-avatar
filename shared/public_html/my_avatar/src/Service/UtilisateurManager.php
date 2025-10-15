@@ -12,11 +12,11 @@ class UtilisateurManager implements UtilisateurManagerInterface
 {
     public function __construct(
         //Injection du paramètre dossier_photo_profil
-        #[Autowire('%dossier_photo_profil%')] private string $photo_path,
+        #[Autowire('%dossier_photo_profil%')] private readonly string $photo_path,
         //Injection du service UserPasswordHasherInterface
-        private readonly UserPasswordHasherInterface $passwordHasher,
-        private readonly EntityManagerInterface $entityManager,
-        private readonly UtilisateurRepository $utilisateurRepository,
+        private readonly UserPasswordHasherInterface                  $passwordHasher,
+        private readonly EntityManagerInterface                       $entityManager,
+        private readonly UtilisateurRepository                        $utilisateurRepository,
     ) {}
 
     /**
