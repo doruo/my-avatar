@@ -20,7 +20,10 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
 
     /**
      * Réalise toutes les opérations nécessaires avant l'enregistrement en base d'un nouvel utilisateur, après soumissions du formulaire (hachage du mot de passe, sauvegarde de la photo de profil...)
-     */
+     * @param Utilisateur $user
+     * @param ?string $plainPassword
+     * @param ?UploadedFile $photoFile
+    */
     public function processNewUser(Utilisateur $user, ?string $plainPassword, ?UploadedFile $photoFile): void
     {
         //On chiffre le mot de passe
@@ -33,10 +36,9 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
 
     /**
      * Sauvegarde (ou maj si existant) un utilisateur en base de donnée.
-     * @param $user
-     * @return void
+     * @param Utilisateur $user
      */
-    public function saveUser($user): void
+    public function saveUser(Utilisateur $user): void
     {
         $this->entityManager->persist($user);
         $this->entityManager->flush();
@@ -44,6 +46,8 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
 
     /**
      * Chiffre le mot de passe puis l'affecte au champ correspondant dans la classe de l'utilisateur
+     * @param Utilisateur $user
+     * @param ?string $plainPassword
      */
     private function encodePassword(Utilisateur $user, ?string $plainPassword): void
     {
