@@ -8,6 +8,6 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 interface PictureServiceInterface
 {
-    function getPictureFile(string $hash): BinaryFileResponse;
-    function setPictureFile(Utilisateur $user, ?UploadedFile $photoFile): void;
+    public function getPictureFile(string $hash): BinaryFileResponse;
+    public function setPictureFile(Utilisateur $user, ?UploadedFile $photoFile): void;
 }

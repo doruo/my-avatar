@@ -6,6 +6,6 @@ use Symfony\Component\Form\FormInterface;
 
 interface FlashMessageHelperInterface
 {    
-    function addFlash(string $type, string $message) : void;
-    function addFormErrorsAsFlash(FormInterface $form) : void;
+    public function addFlash(string $type, string $message) : void;
+    public function addFormErrorsAsFlash(FormInterface $form) : void;
 }
