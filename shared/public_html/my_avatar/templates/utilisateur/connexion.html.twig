@@ -1,11 +1,11 @@
 {% extends "base.html.twig" %}
 
-{% block page_title %}Connexion{% endblock %}
+{% block page_title %}My Avatar - Connexion{% endblock %}
 
 {% block page_content %}
     <form action="{{ path('connexion') }}" method="post" class="basic-form center">
         <fieldset>
-            <legend>Connexion</legend>
+            <legend class="text-center mb-4">Connexion</legend>
             <div class="access-container">
                 <label for="login">Login</label>
                 <input id="login" type="text" name="_username" value="{{lastUsername}}" required/>
