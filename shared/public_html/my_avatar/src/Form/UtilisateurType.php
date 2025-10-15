@@ -24,7 +24,12 @@ class UtilisateurType extends AbstractType
         $builder
             ->add('login',TextType::class,
                 [
-                    "mapped" => false,
+                    "required" => true,
+                    'attr' => [
+                        'class' => 'form-control',
+                        'maxlength' => 200,
+                        'minlength' => 4
+                    ],
                     "constraints" => [
                         new Length(min: 4,max:200,
                             minMessage: 'Il faut au moins 4 caractères!', maxMessage:'Il faut moins de 200 caractères!'),
@@ -33,25 +38,33 @@ class UtilisateurType extends AbstractType
             ->add('plainPassword',PasswordType::class,
                 [
                     "mapped" => false,
+                    "required" => true,
+                    'attr' => [
+                        'class' => 'form-control',
+                        'maxlength' => 30,
+                        'minlength' => 8
+                    ],
                     "constraints" => [
-                        new NotBlank(),
-                        new NotNull(),
+                        new NotBlank(["message" => 'Le mot de passe doit être saisi']),
                         new Length(min:8, max:30, minMessage:"Il faut au moins 8 caractères!",maxMessage:"Il faut moins de 30 caractères!"),
                         new Regex(pattern : '#^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d\w\W]{8,30}$#',
                             message : 'Format non respecté'),
 
                     ]
                 ])
-            ->add('adresseEmail',EmailType::class)
+            ->add('adresseEmail',EmailType::class,["required" => true,'attr' => [
+                'class' => 'form-control',
+            ],])
             ->add('fichierPhotoProfil', FileType::class,[
                 "mapped"=> false,
                 'required' => false,
                 'attr' => [
-                    'accept' => 'image/jpg, image/png, image/jpeg'
+                    'class' => 'form-control',
+                    'accept' => 'image/jpg,image/jpeg,image/png'
                 ],
                 "constraints" => [
-                    new File(maxSize:"10M",maxSizeMessage:"Taille de fichier 10Mo dépassée.",extensions:["jpg","png","jpeg"],extensionsMessage:"Format de fichier doit etre jpg ou png."),
-                ],
+                    new File(maxSize:"10M",maxSizeMessage:"Taille de fichier 10Mo dépassée.",extensions:["jpg","png","jpeg"],extensionsMessage:"Format de fichier doit etre jpg,jpeg ou png."),
+                ]
             ])
             ->add('inscription',SubmitType::class)
         ;
