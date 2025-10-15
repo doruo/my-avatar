@@ -6,5 +6,6 @@ use App\Entity\Utilisateur;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 interface UtilisateurManagerInterface {
-    function processNewUser(Utilisateur $user, ?string $plainPassword, ?UploadedFile $photoFile): void;
+    public function processNewUser(Utilisateur $user, ?string $plainPassword, ?UploadedFile $photoFile): void;
+    public function saveUser($user): void;
 }

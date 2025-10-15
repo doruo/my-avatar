@@ -36,7 +36,7 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
      * @param $user
      * @return void
      */
-    private function saveUser($user): void
+    public function saveUser($user): void
     {
         $this->entityManager->persist($user);
         $this->entityManager->flush();
