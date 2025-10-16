@@ -3,7 +3,6 @@
 namespace App\Service;
 
 use App\Entity\Utilisateur;
-use App\Repository\UtilisateurRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -13,7 +12,6 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
         //Injection du service UserPasswordHasherInterface
         private UserPasswordHasherInterface                  $passwordHasher,
         private EntityManagerInterface                       $entityManager,
-        private UtilisateurRepository                        $utilisateurRepository,
         private PictureServiceInterface                      $pictureService,
         private FlashMessageHelperInterface $flashMessageHelper,
     ) {}
