@@ -16,8 +16,20 @@
         </h1>
         <nav>
             <a href="{{ path('accueil') }}" class="text-white me-3 text-decoration-none">Accueil</a>
-            <a href="{{ path('inscription') }}" class="text-white text-decoration-none">Inscription</a>
-            <a href="{{ path('connexion') }}" class="text-white text-decoration-none">Connexion</a>
+            {% if is_granted('ROLE_USER') %}
+                <a href="{{ path('update') }}" class="text-white me-3 text-decoration-none">Modification</a>
+                <form method="post" action="{{ path('_logout_main') }}" class="m-0 p-0">
+                    <button type="submit"
+                            id="btn-deconnexion"
+                            class="btn btn-link text-white text-decoration-none p-0 m-0 me-3">
+                        Déconnexion
+                    </button>
+                </form>
+            {% else %}
+                <a href="{{ path('inscription') }}" class="text-white me-3 text-decoration-none">Inscription</a>
+                <a href="{{ path('connexion') }}" class="text-white me-3 text-decoration-none">Connexion</a>
+            {% endif %}
+
         </nav>
     </div>
 </header>

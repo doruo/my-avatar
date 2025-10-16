@@ -4,12 +4,14 @@ namespace App\Controller;
 
 use App\Entity\Utilisateur;
 use App\Form\UtilisateurType;
+use App\Form\UtilisateurUpdateType;
 use App\Service\FlashMessageHelperInterface;
 use App\Service\UtilisateurManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 final class UtilisateurController extends AbstractController
@@ -65,6 +67,27 @@ final class UtilisateurController extends AbstractController
         return $this->render('utilisateur/connexion.html.twig', [
             'lastUsername' => $authenticationUtils->getLastUsername()
         ]);
+    }
+
+    #[IsGranted('ROLE_USER')]
+    #[Route('/update', name: 'update',methods: ['GET','POST'])]
+    public function update(Request $request):Response
+    {
+        $utilisateur = $this->getUser();
+        $form = $this->createForm(UtilisateurUpdateType::class,$utilisateur,['method'=>'POST','action'=>$this->generateUrl('update')]);
+
+        //Traitement du formulaire
+        $form->handleRequest($request);
+        if($form->isSubmitted() && $form->isValid()) {
+            //$this->utilisateurManager->processNewUser($utilisateur,$form["plainPassword"]->getData(),$form["fichierPhotoProfil"]->getData());
+            $this->flashMessageHelper->addFlash("success","Votre compte à bien été modif");
+
+            //On redirige vers la page suivante
+            return $this->redirectToRoute('accueil');
+        }
+        $this->flashMessageHelper->addFormErrorsAsFlash($form);
+
+        return $this->render('utilisateur/update.html.twig',["form"=>$form]);
     }
 
     #[Route('/{login}', name: 'pagePerso', methods: ['GET'])]
