@@ -42,7 +42,7 @@ final class UtilisateurController extends AbstractController
         }
 
         $utilisateur = new Utilisateur();
-        $form = $this->createForm(UtilisateurType::class,$utilisateur,['method'=>'POST','action'=>$this->generateUrl('inscription')]);
+        $form = $this->createForm(UtilisateurType::class,$utilisateur,['method'=>'POST','action'=>$this->generateUrl('user_inscription')]);
 
         //Traitement du formulaire
         $form->handleRequest($request);
@@ -75,7 +75,7 @@ final class UtilisateurController extends AbstractController
     {
         /** @var Utilisateur $utilisateur */
         $utilisateur = $this->getUser();
-        $form = $this->createForm(UtilisateurUpdateType::class,$utilisateur,['method'=>'POST','action'=>$this->generateUrl('update')]);
+        $form = $this->createForm(UtilisateurUpdateType::class,$utilisateur,['method'=>'POST','action'=>$this->generateUrl('user_update')]);
 
         //Traitement du formulaire
         $form->handleRequest($request);
@@ -84,7 +84,7 @@ final class UtilisateurController extends AbstractController
             $this->flashMessageHelper->addFlash("success","Votre compte à bien été modif");
 
             $result = $this->utilisateurManager->processExistingUser($utilisateur,$form["currentPassword"]->getData(),$form["newPassword"]->getData());
-            $nomRoute = $result?'accueil':'update';
+            $nomRoute = $result?'home':'user_update';
             return $this->redirectToRoute($nomRoute);
         }
         $this->flashMessageHelper->addFormErrorsAsFlash($form);

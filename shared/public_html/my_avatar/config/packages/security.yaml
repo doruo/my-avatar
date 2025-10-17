@@ -8,7 +8,7 @@ security:
         app_user_provider:
             entity:
                 class: App\Entity\Utilisateur
-                property: user_login
+                property: login
     firewalls:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
@@ -19,7 +19,7 @@ security:
             form_login:
                 login_path: user_connexion
                 check_path: user_connexion
-                default_target_path: user_connexion
+                default_target_path: home
                 always_use_default_target_path: true
                 enable_csrf: true
             logout:
