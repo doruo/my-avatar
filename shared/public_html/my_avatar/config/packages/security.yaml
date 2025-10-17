@@ -8,7 +8,7 @@ security:
         app_user_provider:
             entity:
                 class: App\Entity\Utilisateur
-                property: login
+                property: user_login
     firewalls:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
@@ -17,14 +17,14 @@ security:
             lazy: true
             provider: app_user_provider
             form_login:
-                login_path: connexion
-                check_path: connexion
-                default_target_path: connexion
+                login_path: user_connexion
+                check_path: user_connexion
+                default_target_path: user_connexion
                 always_use_default_target_path: true
                 enable_csrf: true
             logout:
                 path: /deconnexion
-                target: accueil
+                target: home
 
             # activate different ways to authenticate
             # https://symfony.com/doc/current/security.html#the-firewall
