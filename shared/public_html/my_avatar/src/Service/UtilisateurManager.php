@@ -7,6 +7,7 @@ use App\Repository\UtilisateurRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
 final readonly class UtilisateurManager implements UtilisateurManagerInterface
 {
     public function __construct(
@@ -28,7 +29,20 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
         //On sauvegarde (et on déplace) l'image de profil
         $this->pictureService->setPictureFile($user, $photoFile);
         $this->saveUser($user);
-        $this->flashMessageHelper->addFlash("success","Votre compte à bien été crée");
+        $this->flashMessageHelper->addFlash("success","Votre compte a bien été créé");
+    }
+
+
+    public function processExistingUser(Utilisateur $user, ?string $previousPassword, ?string $newPassword): bool
+    {
+        if(!$this->passwordHasher->isPasswordValid($user, $previousPassword)) {
+            $this->flashMessageHelper->addFlash("error","Précedent mot de passe incorrect");
+            return false;
+        }
+        $this->encodePassword($user, $newPassword);
+        $this->saveUser($user);
+        $this->flashMessageHelper->addFlash("success","Votre compte à bien été modifier");
+        return true;
     }
 
     /**

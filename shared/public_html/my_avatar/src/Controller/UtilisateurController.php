@@ -57,6 +57,7 @@ final class UtilisateurController extends AbstractController
     #[Route('/connexion', name: 'connexion', methods: ['GET','POST'])]
     public function connexion(AuthenticationUtils $authenticationUtils): Response
     {
+        if($this->getUser()!==null) return $this->redirectToRoute('accueil');
         return $this->render('utilisateur/connexion.html.twig', [
             'lastUsername' => $authenticationUtils->getLastUsername()
         ]);
@@ -66,17 +67,16 @@ final class UtilisateurController extends AbstractController
     #[Route('/update', name: 'update',methods: ['GET','POST'])]
     public function update(Request $request):Response
     {
+        /** @var Utilisateur $utilisateur */
         $utilisateur = $this->getUser();
         $form = $this->createForm(UtilisateurUpdateType::class,$utilisateur,['method'=>'POST','action'=>$this->generateUrl('update')]);
 
         //Traitement du formulaire
         $form->handleRequest($request);
         if($form->isSubmitted() && $form->isValid()) {
-            //$this->utilisateurManager->processNewUser($utilisateur,$form["plainPassword"]->getData(),$form["fichierPhotoProfil"]->getData());
-            $this->flashMessageHelper->addFlash("success","Votre compte à bien été modif");
-
-            //On redirige vers la page suivante
-            return $this->redirectToRoute('accueil');
+            $result = $this->utilisateurManager->processExistingUser($utilisateur,$form["currentPassword"]->getData(),$form["newPassword"]->getData());
+            $nomRoute = $result?'accueil':'update';
+            return $this->redirectToRoute($nomRoute);
         }
         $this->flashMessageHelper->addFormErrorsAsFlash($form);
 
