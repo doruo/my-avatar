@@ -92,15 +92,16 @@ final class UtilisateurController extends AbstractController
         return $this->render('utilisateur/update.html.twig',["form"=>$form]);
     }
 
-    #[Route('/{login}', name: 'user_page', methods: ['GET'])]
-    public function pagePerso(string $login): Response
+    #[Route('/profil', name: 'user_page', methods: ['GET'])]
+    public function pagePerso(): Response
     {
-        $utilisateur = $this->getUser();
+        // Doit etre connecté
+        $this->denyAccessUnlessGranted('ROLE_USER');
         // Cas utilisateur inexistant
-        if ($utilisateur === null) {
+        if ($this->getUser() === null) {
             $this->addFlash("error","Vous n'êtes pas connecté(e)");
             return $this->redirectToRoute("home");
         }
-        return $this->render('utilisateur/page_perso.html.twig', ['login' => $login,]);
+        return $this->render('utilisateur/page_perso.html.twig');
     }
 }

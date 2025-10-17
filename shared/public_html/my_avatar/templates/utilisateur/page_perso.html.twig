@@ -6,7 +6,8 @@
  <main>
      <div class="container">
          <img src="{{ path('get_picture') }}">
-         <h2>{{ login }} </h2>
+         <h2>{{ app.user.login }} </h2>
+         <h3>{{ app.user.adresseEmail }} </h3>
          <button>Modifier l'image</button>
          <button>Supprimer l'image</button>
          <a href="{{ path('user_update') }}" class="text-white me-3 text-decoration-none">Mettre à jour votre profil</a>
