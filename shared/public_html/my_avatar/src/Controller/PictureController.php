@@ -12,7 +12,7 @@ final class PictureController extends AbstractController
     public function __construct(
         private readonly PictureServiceInterface $pictureService,
     ){}
-    #[Route('/avatar/{hash}', name: 'picture',methods: ['GET'])]
+    #[Route('/avatar/{hash}', name: 'get_picture',methods: ['GET'])]
     public function picture(string $hash):Response{
         return $this->pictureService->getPictureFile($hash);
     }
