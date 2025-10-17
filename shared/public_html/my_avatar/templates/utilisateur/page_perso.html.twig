@@ -5,13 +5,13 @@
  {% block page_content %}
  <main>
      <div class="container">
-         <img src="{{ path('get_picture') }}">
+         <!-- <img src="{#  #}{ path('get_picture') }}"> -->
          <h2>{{ app.user.login }} </h2>
          <h3>{{ app.user.adresseEmail }} </h3>
-         <button>Modifier l'image</button>
-         <button>Supprimer l'image</button>
-         <a href="{{ path('user_update') }}" class="text-white me-3 text-decoration-none">Mettre à jour votre profil</a>
-         <a href="{{ path('user_delete') }}" class="text-white me-3 text-decoration-none">Supprimer votre profil</a>
+         <button class="btn rounded-0 btn-link border text-black text-decoration-none p-1 me-3 border-dark">Modifier l'image</button>
+         <button class="btn rounded-0 btn-link border text-black text-decoration-none p-1 me-3 border-dark">Supprimer l'image</button>
+         <a href="{{ path('user_update') }}" class="text-black text-decoration-none p-1 me-3 border border-dark">Mettre à jour votre profil</a>
+         <a href="{#  #}{ path('user_delete') }}" class="text-black text-decoration-none p-1 me-3 border border-dark">Supprimer votre profil</a>
      </div>
  </main>
  {% endblock %}
