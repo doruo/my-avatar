@@ -12,9 +12,11 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 #[UniqueEntity('login', message : "Un utilisateur ayant ce login existe déjà.")]
 #[UniqueEntity('adresseEmail', message : "Cette adresse mail est déjà utilisé par un utilisateur.")]
+#[UniqueEntity('hashedEmail', message : "le hash de votre adresse mail est déjà utilisé par un utilisateur.")]
 #[ORM\Entity(repositoryClass: UtilisateurRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_LOGIN', fields: ['login'])]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['adresseEmail'])]
+#[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_HASHED_EMAIL', fields: ['hashedEmail'])]
 class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
@@ -45,6 +47,12 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[Assert\NotNull]
     #[Assert\Email(message: "Le format d'email n'est pas valide")]
     private ?string $adresseEmail = null;
+
+    #[ORM\Column]
+    private ?string $hashedEmail = null;
+
+    #[ORM\Column]
+    private ?bool $isPictureMasked = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $profilePictureName = null;
@@ -134,6 +142,34 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     public function setProfilePictureName(?string $profilePictureName): static
     {
         $this->profilePictureName = $profilePictureName;
+
+        return $this;
+    }
+
+    public function getHashedEmail(): ?string
+    {
+        if ($this->adresseEmail === null) {
+            return null;
+        }
+
+        return hash('sha256', $this->adresseEmail);
+    }
+
+    public function setHashedEmail(string $email): static
+    {
+        $this->hashedEmail = $email;
+
+        return $this;
+    }
+
+    public function getIsPictureMasked(): ?bool
+    {
+        return $this->isPictureMasked;
+    }
+
+    public function setIsPictureMasked(bool $bool): static
+    {
+        $this->isPictureMasked = $bool;
 
         return $this;
     }

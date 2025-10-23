@@ -10,7 +10,7 @@
  {% block page_content %}
      <main>
          <div class="container">
-             <!-- <img src="{#  #}{ path('get_picture') }}"> -->
+             <img src="{{ path('get_picture',{'hash':app.user.hashedEmail}) }}" alt="rip">
              <h2>{{ app.user.login }} </h2>
              <h3>{{ app.user.adresseEmail }} </h3>
              <button class="btn rounded-0 btn-link border text-black text-decoration-none p-1 me-3 border-dark">Modifier l'image</button>

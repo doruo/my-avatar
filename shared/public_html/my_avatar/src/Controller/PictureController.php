@@ -14,7 +14,7 @@ final class PictureController extends AbstractController
     ){}
     #[Route('/avatar/{hash}', name: 'get_picture',methods: ['GET'])]
     public function picture(string $hash):Response{
-        return $this->pictureService->getPictureFile($hash);
+        return $this->pictureService->getPictureFile($this->getUser(),$hash);
     }
 
 }

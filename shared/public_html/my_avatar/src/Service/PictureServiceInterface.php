@@ -11,6 +11,6 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
  */
 interface PictureServiceInterface
 {
-    public function getPictureFile(string $hash): BinaryFileResponse;
+    public function getPictureFile(?Utilisateur $userConnected,string $hash): BinaryFileResponse;
     public function setPictureFile(Utilisateur $user, ?UploadedFile $photoFile): void;
 }
