@@ -6,11 +6,9 @@ use App\Entity\Utilisateur;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
-use Symfony\Component\Security\Core\User\UserInterface;
 final readonly class UtilisateurManager implements UtilisateurManagerInterface
 {
     public function __construct(
-        //Injection du service UserPasswordHasherInterface
         private UserPasswordHasherInterface                  $passwordHasher,
         private EntityManagerInterface                       $entityManager,
         private PictureServiceInterface                      $pictureService,
@@ -29,10 +27,9 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
         $this->encodePassword($user, $plainPassword);
         //On sauvegarde (et on déplace) l'image de profil
         $this->pictureService->setPictureFile($user, $photoFile);
-        $this->saveUser($user);
+        $this->save($user);
         $this->flashMessageHelper->addFlash("success","Votre compte a bien été créé");
     }
-
 
     public function processExistingUser(Utilisateur $user, ?string $previousPassword, ?string $newPassword): bool
     {
@@ -41,19 +38,29 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
             return false;
         }
         $this->encodePassword($user, $newPassword);
-        $this->saveUser($user);
+        $this->save($user);
         $this->flashMessageHelper->addFlash("success","Votre compte a bien été modifié");
         return true;
     }
 
     /**
-     * Sauvegarde (ou maj si existant) un utilisateur en base de donnée.
+     * Save (or update if existing) user in database.
      * @param Utilisateur $user
      */
-    public function saveUser(Utilisateur $user): void
+    public function save(Utilisateur $user): void
     {
         $this->entityManager->persist($user);
-        $this->entityManager->flush();
+        $this->flush();
+    }
+
+    /**
+     * Delete existing user in database.
+     * @param Utilisateur $user
+     */
+    public function delete(Utilisateur $user): void
+    {
+        $this->entityManager->remove($user);
+        $this->flush();
     }
 
     /**
@@ -67,5 +74,13 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
         $hashed = $this->passwordHasher->hashPassword($user, $plainPassword);
         //On met à jour l'attribut "password" de l'utilisateur
         $user->setPassword($hashed);
+    }
+
+    /**
+     * Flushes all changes to objects that have been queued up to now to the database.
+     * This effectively synchronizes the in-memory state of managed objects with the database.
+     */
+    private function flush():void {
+        $this->entityManager->flush();
     }
 }

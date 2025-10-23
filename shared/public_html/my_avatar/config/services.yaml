@@ -24,7 +24,7 @@ services:
     App\Service\FlashMessageHelperInterface: '@App\Service\FlashMessageHelper'
     App\Service\UtilisateurManagerInterface: '@App\Service\UtilisateurManager'
     App\Service\PictureServiceInterface: '@App\Service\PictureService'
-
+    App\Service\SessionServiceInterface: '@App\Service\SessionService'
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones

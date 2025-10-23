@@ -1,1 +1,9 @@
+# IDEs
 .idea/
+.vscode/
+# php
+var/
+vendor/
+# deps
+package-lock.json
+composer.lock
