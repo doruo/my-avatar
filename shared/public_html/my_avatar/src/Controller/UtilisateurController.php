@@ -6,8 +6,10 @@ use App\Entity\Utilisateur;
 use App\Form\UtilisateurType;
 use App\Form\UtilisateurUpdateType;
 use App\Service\FlashMessageHelperInterface;
+use App\Service\SessionServiceInterface;
 use App\Service\UtilisateurManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -16,10 +18,13 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 final class UtilisateurController extends AbstractController
 {
+
     public function __construct(
         private readonly FlashMessageHelperInterface $flashMessageHelper,
         private readonly UtilisateurManagerInterface $utilisateurManager,
-    ){}
+        private readonly SessionServiceInterface $sessionService
+    ){
+    }
 
     #[Route('/', name: 'default', methods: ['GET'])]
     public function default(): Response
@@ -27,7 +32,7 @@ final class UtilisateurController extends AbstractController
         return $this->redirectToRoute('home');
     }
 
-    #[Route('/accueil', name: 'home', methods: ['GET'])]
+    #[Route('/accueil', name: 'home', options: ["expose" => true], methods: ['GET'])]
     public function index(): Response
     {
         return $this->render('accueil.html.twig');
@@ -80,8 +85,7 @@ final class UtilisateurController extends AbstractController
         //Traitement du formulaire
         $form->handleRequest($request);
         if($form->isSubmitted() && $form->isValid()) {
-            //$this->utilisateurManager->processNewUser($utilisateur,$form["plainPassword"]->getData(),$form["fichierPhotoProfil"]->getData());
-            $this->flashMessageHelper->addFlash("success","Votre compte à bien été modif");
+            $this->addFlash("success","Votre compte à bien été modif");
 
             $result = $this->utilisateurManager->processExistingUser($utilisateur,$form["currentPassword"]->getData(),$form["newPassword"]->getData());
             $nomRoute = $result?'home':'user_update';
@@ -104,4 +108,21 @@ final class UtilisateurController extends AbstractController
         }
         return $this->render('utilisateur/page_perso.html.twig');
     }
+
+    #[Route('/profil/delete/{login}', name: 'user_delete', options: ["expose" => true], methods: ['DELETE'])]
+    public function delete(Request $request, ?Utilisateur $user) :  Response
+    {
+        $this->denyAccessUnlessGranted('ROLE_USER');
+
+        $this->utilisateurManager->delete($user);
+        $this->sessionService->end($request->getSession());
+
+
+        $this->addFlash("success","User deleted successfully.");
+
+        return new Response('User deleted successfully.');
+    }
+
+
 }
+
