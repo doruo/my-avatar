@@ -5,6 +5,7 @@ namespace App\Service;
 use App\Entity\Utilisateur;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 final readonly class UtilisateurManager implements UtilisateurManagerInterface
 {
@@ -61,6 +62,16 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
     {
         $this->entityManager->remove($user);
         $this->flush();
+    }
+
+    /**
+     * Returns a formatted json response if given user is null (free to create in database).
+     * @param Utilisateur $user
+     * @return JsonResponse format: {"free": boolean}
+     */
+    public function isFree(Utilisateur $user): JsonResponse{
+        $isFree = $user === null;
+        return JsonResponse::fromJsonString(('{"free": '.$isFree.'}'));
     }
 
     /**

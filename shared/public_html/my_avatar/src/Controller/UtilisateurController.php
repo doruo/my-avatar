@@ -116,11 +116,19 @@ final class UtilisateurController extends AbstractController
         $this->sessionService->end($request->getSession());
 
 
-        $this->addFlash("success","User deleted successfully.");
+        $this->addFlash("success", "User deleted successfully.");
 
         return new Response('User deleted successfully.');
     }
 
+    #[Route('/avatar/isfree/login/{login}', name: 'login_free', options: ["expose" => true], methods: ['GET'])]
+    public function isLoginFree(?Utilisateur $user) :  Response {
+        return $this->utilisateurManager->isFree($user);
+    }
 
+    #[Route('/avatar/isfree/email/{adresseEmail}', name: 'email_free', options: ["expose" => true], methods: ['GET'])]
+    public function isEmailFound(?Utilisateur $user) :  Response {
+        return $this->utilisateurManager->isFree($user);
+    }
 }
 

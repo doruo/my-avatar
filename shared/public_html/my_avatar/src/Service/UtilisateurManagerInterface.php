@@ -4,6 +4,7 @@ namespace App\Service;
 
 use App\Entity\Utilisateur;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 interface UtilisateurManagerInterface {
     /**
@@ -24,4 +25,10 @@ interface UtilisateurManagerInterface {
      * @param Utilisateur $user
      */
     public function delete(Utilisateur $user): void;
+    /**
+     * Returns a formatted json response if given user is null (free to create in database).
+     * @param Utilisateur $user
+     * @return JsonResponse format: {"free": boolean}
+     */
+    public function isFree(Utilisateur $user): JsonResponse;
 }
