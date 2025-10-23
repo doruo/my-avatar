@@ -17,11 +17,14 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
     ) {}
 
     /**
-     * Réalise toutes les opérations nécessaires avant l'enregistrement en base d'un nouvel utilisateur, après soumissions du formulaire (hachage du mot de passe, sauvegarde de la photo de profil...)
+     * Réalise toutes les opérations nécessaires avant l'enregistrement
+     * en base d'un nouvel utilisateur,
+     * après soumissions du formulaire (hachage du mot de passe, du mail, sauvegarde de la photo de profil...)
      * @param Utilisateur $user
      * @param ?string $plainPassword
      * @param ?UploadedFile $photoFile
-    */
+     * @return void
+     */
     public function processNewUser(Utilisateur $user, ?string $plainPassword, ?UploadedFile $photoFile): void
     {
         //On chiffre le mot de passe
@@ -32,6 +35,15 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
         $this->flashMessageHelper->addFlash("success","Votre compte a bien été créé");
     }
 
+    /**
+     * Réalise toutes les opérations nécessaires avant la modification
+     * en base d'un utilisateur existant,
+     * après soumissions du formulaire (hachage du mot de passe, du mail, sauvegarde d'une nouvelle photo de profil)
+     * @param Utilisateur $user
+     * @param string|null $previousPassword
+     * @param string|null $newPassword
+     * @return bool si la modification a aboutit correctement
+     */
     public function processExistingUser(Utilisateur $user, ?string $previousPassword, ?string $newPassword): bool
     {
         if(!$this->passwordHasher->isPasswordValid($user, $previousPassword)) {
@@ -47,6 +59,7 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
     /**
      * Save (or update if existing) user in database.
      * @param Utilisateur $user
+     * @return void
      */
     public function save(Utilisateur $user): void
     {
@@ -57,6 +70,7 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
     /**
      * Delete existing user in database.
      * @param Utilisateur $user
+     * @return void
      */
     public function delete(Utilisateur $user): void
     {
