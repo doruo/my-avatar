@@ -4,7 +4,7 @@ async function deleteAccount(event){
     headers.append("Content-Type", "application/json")
 
     // if yes, then request to log out then to delete the user
-    if (confirm("Supprimer mon compte")) {
+    if (confirm("Voulez-vous vraiment supprimer votre compte ?")) {
 
         // sending login to allow controller to delete user
         let element = document.getElementById('deleteAccount')
