@@ -121,13 +121,13 @@ final class UtilisateurController extends AbstractController
         return new Response('User deleted successfully.');
     }
 
-    #[Route('/avatar/isfree/login/{login}', name: 'login_free', options: ["expose" => true], methods: ['GET'])]
-    public function isLoginFree(?Utilisateur $user) :  Response {
+    #[Route('/avatar/isfree/login/{login}', name: 'isfree_login', options: ["expose" => true], methods: ['GET'])]
+    public function isLoginFree(?Utilisateur $user) :  JsonResponse {
         return $this->utilisateurManager->isFree($user);
     }
 
-    #[Route('/avatar/isfree/email/{adresseEmail}', name: 'email_free', options: ["expose" => true], methods: ['GET'])]
-    public function isEmailFound(?Utilisateur $user) :  Response {
+    #[Route('/avatar/isfree/email/{adresseEmail}', name: 'isfree_email', options: ["expose" => true], methods: ['GET'])]
+    public function isEmailFound(?Utilisateur $user) :  JsonResponse {
         return $this->utilisateurManager->isFree($user);
     }
 }
