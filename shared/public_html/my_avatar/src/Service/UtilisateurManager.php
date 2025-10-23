@@ -7,6 +7,10 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+
+/**
+ * Service for handling user and CRUD operations.
+ */
 final readonly class UtilisateurManager implements UtilisateurManagerInterface
 {
     public function __construct(
@@ -80,10 +84,10 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
 
     /**
      * Returns a formatted json response if given user is null (free to create in database).
-     * @param Utilisateur $user
+     * @param Utilisateur|null $user
      * @return JsonResponse format: {"free": boolean}
      */
-    public function isFree(Utilisateur $user): JsonResponse{
+    public function isFree(?Utilisateur $user): JsonResponse{
         $isFree = $user === null;
         return JsonResponse::fromJsonString(('{"free": '.$isFree.'}'));
     }
