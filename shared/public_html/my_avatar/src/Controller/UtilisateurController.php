@@ -85,8 +85,6 @@ final class UtilisateurController extends AbstractController
         //Traitement du formulaire
         $form->handleRequest($request);
         if($form->isSubmitted() && $form->isValid()) {
-            $this->addFlash("success","Votre compte à bien été modif");
-
             $result = $this->utilisateurManager->processExistingUser($utilisateur,$form["currentPassword"]->getData(),$form["newPassword"]->getData());
             $nomRoute = $result?'home':'user_update';
             return $this->redirectToRoute($nomRoute);

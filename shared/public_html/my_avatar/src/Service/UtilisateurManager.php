@@ -39,7 +39,7 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
         }
         $this->encodePassword($user, $newPassword);
         $this->save($user);
-        $this->flashMessageHelper->addFlash("success","Votre compte a bien été modifié");
+        $this->flashMessageHelper->addFlash("success","Votre compte a bien été modifié !");
         return true;
     }
 
