@@ -1,30 +1,30 @@
-const textFieldLogin= document.getElementById("CHANGE");
-const textFieldEmail= document.getElementById("CHANGE");
+const textFieldLogin= document.getElementById("utilisateur_login");
+const textFieldEmail= document.getElementById("utilisateur_adresseEmail");
 
 async function verifyLogin(){
+    console.log("TEST LOGIN");
     // Extract login
-    let element = document.getElementById('utilisateur_login');
-    const login = element.value;
+    const login = textFieldLogin.value;
     const url = Routing.generate('isfree_login', {"login" : login});
 
-    const response = requestVerify(url);
-    console.log(response)
+    const response = await requestVerify(url);
+    console.log(response.json())
 }
 
 async function verifyEmail(){
+    console.log("TEST EMAIL");
     // Extract email
-    let element = document.getElementById('utilisateur_adresseEmail');
-    const email = element.value;
+    const email = textFieldEmail.value;
     const url = Routing.generate('isfree_email', {"adresseEmail" : email});
 
-    const response = requestVerify(url);
-    console.log(response)
+    const response = await requestVerify(url);
+    console.log(response.json())
 }
 
 async function requestVerify(url){
     const headers = new Headers();
     headers.append("Content-Type", "application/json");
-    return await fetch(url, {method: "GET", headers: headers});
+    return fetch(url, {method: "GET", headers: headers});
 }
 
 textFieldLogin.addEventListener("change", verifyLogin);
