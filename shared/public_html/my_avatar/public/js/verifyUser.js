@@ -32,10 +32,10 @@ async function verifyEmail() {
 }
 
 async function appendLoginMsg(available) {
+    let msg;
     const oldMsg = document.getElementById("login-available");
-    if (oldMsg !== null) oldMsg.remove();
-
-    let msg = document.createElement('p');
+    if (oldMsg !== null) msg = oldMsg;
+    else msg = document.createElement('p');
     msg.id = 'login-available';
 
     if (available === true) msg.textContent = "Ce login est libre.";
@@ -46,10 +46,10 @@ async function appendLoginMsg(available) {
 }
 
 async function appendEmailMsg(available) {
+    let msg;
     const oldMsg = document.getElementById("email-available");
-    if (oldMsg !== null) oldMsg.remove();
-
-    let msg = document.createElement('p');
+    if (oldMsg !== null) msg = oldMsg;
+    else msg = document.createElement('p');
     msg.id = 'email-available';
 
     if (available === true) msg.textContent = "Cette adresse mail est libre.";
