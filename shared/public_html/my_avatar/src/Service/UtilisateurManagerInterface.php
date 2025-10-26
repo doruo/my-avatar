@@ -20,7 +20,7 @@ interface UtilisateurManagerInterface
      * @param ?UploadedFile $photoFile
      * @return void
      */
-    function processNewUser(Utilisateur $user, ?string $plainPassword, ?UploadedFile $photoFile): void;
+    public function processNewUser(Utilisateur $user, ?string $plainPassword, ?UploadedFile $photoFile): void;
 
     /**
      * Réalise toutes les opérations nécessaires avant la modification
@@ -44,9 +44,11 @@ interface UtilisateurManagerInterface
      */
     public function delete(Utilisateur $user): void;
     /**
-     * Returns a formatted json response if given user is null (free to create in database).
-     * @param Utilisateur|null $user
-     * @return JsonResponse format: {"free": boolean}
+     * Returns if given login is available (free to create in database).
      */
-    public function isFree(?Utilisateur $user): JsonResponse;
+    public function isLoginAvailable(string $login): bool;
+    /**
+     * Returns if given email is available (free to create in database).
+     */
+    public function isEmailAvailable(string $email): bool;
 }

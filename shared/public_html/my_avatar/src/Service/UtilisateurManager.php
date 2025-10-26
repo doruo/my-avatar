@@ -6,7 +6,6 @@ use App\Entity\Utilisateur;
 use App\Repository\UtilisateurRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 /**
@@ -106,10 +105,18 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
     }
 
     /**
-     * Returns a formatted json response if given user is avaiable (free to create in database).
-     * @return JsonResponse format: {"free": boolean}
+     * Returns if given login is available (free to create in database).
      */
-    public function isAvaiable(string $loginOrEmail): JsonResponse{
-        return new JsonResponse();
+    public function isLoginAvailable(string $login): bool{
+        $user = $this->repository->find($login);
+        return $user === null;
+    }
+    
+    /**
+     * Returns if given email is available (free to create in database).
+     */
+    public function isEmailAvailable(string $email): bool{
+        $user = $this->repository->findOneBy(criteria: ['adresseEmail' => $email]);
+        return $user === null;
     }
 }

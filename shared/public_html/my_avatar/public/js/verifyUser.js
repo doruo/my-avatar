@@ -1,10 +1,11 @@
 const textFieldLogin = document.getElementById("utilisateur_login");
 const textFieldEmail = document.getElementById("utilisateur_adresseEmail");
 
-async function jsonRequest(url) {
+async function request(url) {
     console.log("DEBUG: REQUEST - url: " + url);
     const headers = new Headers();
     headers.append("Content-Type", "application/json");
+
     const response = await fetch(url, { method: "GET", headers: headers });
     return response.json();
 }
@@ -12,47 +13,50 @@ async function jsonRequest(url) {
 async function verifyLogin() {
     console.log("VERIFY LOGIN");
     const login = textFieldLogin.value;
-    const url = Routing.generate('avaiable', { "login": login });
+    if (login === "") return;
+    const url = Routing.generate('available_login', { "login": login });
 
-    const json = await jsonRequest(url);
-    console.log("REQUEST LOGIN: " + json);
-    appendLoginMsg(await json.avaiable);
-    updateSendButtonState(await json.avaiable);
+    const response = await request(url);
+    console.log("REQUEST LOGIN: " + response.available);
+    appendLoginMsg(response.available);
+    updateSendButtonState(response.available);
 }
 
 async function verifyEmail() {
     console.log("VERIFY MAIL");
     const email = textFieldEmail.value;
-    const url = Routing.generate('avaiable', { "adresseEmail": email });
-    
-    const json = await jsonRequest(url);
-    console.log("REQUEST EMAIL: " + await json);
-    appendEmailMsg(await json.avaiable);
-    updateSendButtonState(await json.avaiable);
+    if (email === "") return;
+    const url = Routing.generate('available_email', { "email": email });
+
+    const response = await request(url);
+    if (response.available === null) return;
+    console.log("REQUEST EMAIL: " + response.available);
+    appendEmailMsg(response.available);
+    updateSendButtonState(response.available);
 }
 
-async function appendLoginMsg(avaiable) {
-    console.log("APPEND LOGIN - avaiable: " + avaiable);
-    const oldMsg = document.getElementById("login-avaiable");
+async function appendLoginMsg(available) {
+    console.log("APPEND LOGIN - available: " + available);
+    const oldMsg = document.getElementById("login-available");
     if (oldMsg !== null) oldMsg.remove();
     
     let msg = document.createElement('p');
-    msg.id = 'login-avaiable';
-    if (avaiable === 0) msg.textContent="Ce login est libre.";
+    msg.id = 'login-available';
+    if (available === true) msg.textContent="Ce login est libre.";
     else msg.textContent="Ce login est déjà pris !";
     
     const divLogin = document.getElementById("section-inscription-login");
     divLogin.appendChild(msg);
 }
 
-async function appendEmailMsg(avaiable) {
-    console.log("APPEND MAIL - avaiable: " + avaiable);
-    const oldMsg = document.getElementById("email-avaiable");
+async function appendEmailMsg(available) {
+    console.log("APPEND MAIL - available: " + available);
+    const oldMsg = document.getElementById("email-available");
     if (oldMsg !== null) oldMsg.remove();
 
     let msg = document.createElement('p');
-    msg.id = 'email-avaiable';
-    if (avaiable === 0) msg.textContent="Cette adresse mail est libre.";
+    msg.id = 'email-available';
+    if (available === true) msg.textContent="Cette adresse mail est libre.";
     else msg.textContent="Cette adresse mail est déjà prise !";
 
     const divEmail = document.getElementById("section-inscription-email");
@@ -62,9 +66,8 @@ async function appendEmailMsg(avaiable) {
 async function updateSendButtonState(enable) {
     console.log("ENABLE: " + enable);
     const buttonSend = document.getElementById("section-inscription-send");
-    if (enable === 0) buttonSend.setAttribute("disabled","");
+    if (enable === true) buttonSend.setAttribute("disabled","");
     else buttonSend.removeAttribute("disabled","");
-    
 }
 
 textFieldLogin.addEventListener("change", verifyLogin);
