@@ -3,6 +3,7 @@
 namespace App\Service;
 
 use App\Entity\Utilisateur;
+use App\Repository\UtilisateurRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -15,6 +16,7 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
 {
     public function __construct(
         private UserPasswordHasherInterface                  $passwordHasher,
+        private UtilisateurRepository                        $repository,
         private EntityManagerInterface                       $entityManager,
         private PictureServiceInterface                      $pictureService,
         private FlashMessageHelperInterface $flashMessageHelper,
@@ -83,16 +85,6 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
     }
 
     /**
-     * Returns a formatted json response if given user is null (free to create in database).
-     * @param Utilisateur|null $user
-     * @return JsonResponse format: {"free": boolean}
-     */
-    public function isFree(?Utilisateur $user): JsonResponse{
-        $isFree = $user === null;
-        return JsonResponse::fromJsonString(('{"free": '.$isFree.'}'));
-    }
-
-    /**
      * Chiffre le mot de passe puis l'affecte au champ correspondant dans la classe de l'utilisateur
      * @param Utilisateur $user
      * @param ?string $plainPassword
@@ -111,5 +103,13 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
      */
     private function flush():void {
         $this->entityManager->flush();
+    }
+
+    /**
+     * Returns a formatted json response if given user is avaiable (free to create in database).
+     * @return JsonResponse format: {"free": boolean}
+     */
+    public function isAvaiable(string $loginOrEmail): JsonResponse{
+        return new JsonResponse();
     }
 }

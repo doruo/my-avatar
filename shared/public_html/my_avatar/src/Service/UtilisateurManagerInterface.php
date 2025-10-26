@@ -9,7 +9,8 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 /**
  * Service for handling user and CRUD operations.
  */
-interface UtilisateurManagerInterface {
+interface UtilisateurManagerInterface
+{
     /**
      * Réalise toutes les opérations nécessaires avant l'enregistrement
      * en base d'un nouvel utilisateur,

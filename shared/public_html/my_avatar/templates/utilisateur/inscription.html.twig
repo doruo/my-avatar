@@ -19,15 +19,15 @@
         {{ form_widget(form.login) }}
     </div>
 
+    <div id="section-inscription-email" class="mb-3">
+        {{ form_label(form.adresseEmail, 'Email :', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.adresseEmail) }}
+    </div>
+
     <div class="mb-3">
         {{ form_label(form.plainPassword, 'Mot de passe :', {'label_attr': {'class': 'form-label'}}) }}
         <p class="form-text">Entre 8 et 30 caractères, au moins une minuscule, une majuscule et un nombre</p>
         {{ form_widget(form.plainPassword) }}
-    </div>
-
-    <div id="section-inscription-email" class="mb-3">
-        {{ form_label(form.adresseEmail, 'Email :', {'label_attr': {'class': 'form-label'}}) }}
-        {{ form_widget(form.adresseEmail) }}
     </div>
 
     <div class="mb-3">
