@@ -1,33 +1,38 @@
+/**
+ * 
+ * @param {Event} event 
+ */
 async function deleteAccount(event){
     event.preventDefault()
+
+    if (!confirm("Supprimer le compte"))
+        return;
+    
+    const element = event.target;
+    let login = element.dataset.loginUser;
+    
     const headers = new Headers();
-    headers.append("Content-Type", "application/json")
+    headers.append("Content-Type", "application/json");
 
-    // if yes, then request to log out then to delete the user
-    if (confirm("Supprimer mon compte")) {
+    const url = Routing.generate('user_delete', {"login" : login});
+    const response = await fetch(url, {method: "DELETE", headers: headers});
 
-        // sending login to allow controller to delete user
-        let element = document.getElementById('deleteAccount')
-        let login = element.dataset.loginUser;
-        console.log(login)
+    const deletedLoggedInUser = response.status === 230;
+    const success = deletedLoggedInUser || response.status === 200;  
 
-        const url = Routing.generate('user_delete', {"login" : login})
-        const response = await fetch(url, {method: "DELETE", headers: headers})
-
-        if (response.status === 200) {
-            console.log("User deleted.")
-            console.log("logout success")
-            location.href = '/my_avatar/public/'
-
-        } else {
-            console.log(response.url);
-            console.log("Error : User not deleted.")
-        }
+    if (success) {
+        console.log("User deleted.");
+        if (deletedLoggedInUser)
+            location.href = '/my_avatar/public/';
     }
-
+    else {
+        console.log(response.url);
+        console.log("Error : User not deleted.");
+    }
 }
 
-const button = document.getElementById("deleteAccount");
+const buttons = document.getElementsByClassName("deleteAccount");
 
-button.addEventListener("click", deleteAccount);
-
+for (const button of buttons) {
+    button.addEventListener("click", deleteAccount);
+}

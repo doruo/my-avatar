@@ -5,7 +5,9 @@ namespace App\Controller;
 use App\Entity\Utilisateur;
 use App\Form\UtilisateurType;
 use App\Form\UtilisateurUpdateType;
+use App\Repository\UtilisateurRepository;
 use App\Service\FlashMessageHelperInterface;
+use App\Service\FormatHelperInterface;
 use App\Service\SessionServiceInterface;
 use App\Service\UtilisateurManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -15,6 +17,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
+use Symfony\Component\ExpressionLanguage\Expression;
 
 final class UtilisateurController extends AbstractController
 {
@@ -22,7 +25,8 @@ final class UtilisateurController extends AbstractController
     public function __construct(
         private readonly FlashMessageHelperInterface $flashMessageHelper,
         private readonly UtilisateurManagerInterface $utilisateurManager,
-        private readonly SessionServiceInterface $sessionService
+        private readonly SessionServiceInterface $sessionService,
+        private readonly UtilisateurRepository $utilisateurRepository,
     ){
     }
 
@@ -107,20 +111,45 @@ final class UtilisateurController extends AbstractController
         return $this->render('utilisateur/page_perso.html.twig');
     }
 
+    #[IsGranted(
+        attribute: new Expression("
+            is_granted('ROLE_USER')
+            &&
+            user.getUserIdentifier() === subject.getUserIdentifier()
+            ||
+            is_granted('ROLE_ADMIN')
+            &&
+            'ROLE_ADMIN' not in subject.getRoles()
+        "),
+        subject: "user",
+    )]
     #[Route('/profil/delete/{login}', name: 'user_delete', options: ["expose" => true], methods: ['DELETE'])]
     public function delete(Request $request, ?Utilisateur $user) :  Response
     {
-        $this->denyAccessUnlessGranted('ROLE_USER');
-
         $this->utilisateurManager->delete($user);
-        $this->sessionService->end($request->getSession());
-
 
         $this->addFlash("success","User deleted successfully.");
+
+        if ($this->getUser()->getUserIdentifier() === $user->getUserIdentifier()) {
+            $this->sessionService->end($request->getSession());
+            $deletedLoggedInUser_HTTP_CODE = 230;
+            return new Response('User deleted successfully.', $deletedLoggedInUser_HTTP_CODE);
+        }
 
         return new Response('User deleted successfully.');
     }
 
-
+    #[IsGranted('ROLE_USER')]
+    #[IsGranted('ROLE_ADMIN')]
+    #[Route('/gestionUtilisateurs', name: 'gestion_utilisateurs',methods: ['GET','POST'])]
+    public function gestionUtilisateurs(Request $request) : Response
+    {
+        /** @var Utilisateur[] */
+        $utilisateurs = $this->utilisateurRepository->getAllUsers();
+        
+        return $this->render('admin/gestion.html.twig',[
+            "utilisateurs" => $utilisateurs,
+        ]);
+    }
 }
 

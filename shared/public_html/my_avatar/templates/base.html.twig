@@ -28,6 +28,10 @@
                         Déconnexion
                     </button>
                 </form>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a href="{{ path('gestion_utilisateurs') }}" class="text-white me-3 text-decoration-none">Page Admin</a>                    
+                {% endif %}
+
             {% else %}
                 <a href="{{ path('user_inscription') }}" class="text-white me-3 text-decoration-none">Inscription</a>
                 <a href="{{ path('user_connexion') }}" class="text-white me-3 text-decoration-none">Connexion</a>

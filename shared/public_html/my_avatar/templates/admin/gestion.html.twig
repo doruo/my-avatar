@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+{% block javascript %}
+     <script defer src="{{ asset('bundles/fosjsrouting/js/router.js') }}"></script>
+     <script defer src="{{ path('fos_js_routing_js', { callback: 'fos.Router.setData' }) }}"></script>
+     <script defer type="text/javascript" src="{{asset('js/deleteAccount.js')}}"></script>
+{% endblock %}
+
+ {% block page_title %}Page Admin - Gestion des utilisateurs{% endblock %}
+
+ {% block page_content %}
+     <main>
+        {% for utilisateur in utilisateurs %}
+            {% set isAdmin = 'ROLE_ADMIN' in utilisateur.roles %}
+            {% set isConnectedUser = app.user.login == utilisateur.login %}
+            <div class="container">
+                <h3 style="{% if isAdmin %}color: #d5b01cff;{% endif %}">
+                    {% if isConnectedUser %}(Vous){% endif %}
+                    {{ utilisateur.login }} ({{ utilisateur.adresseEmail }})
+                </h3>
+                <button 
+                    data-login-user={{ utilisateur.login }} 
+                    type="button" 
+                    class="deleteAccount text-black text-decoration-none p-1 me-3 border border-dark"
+                    {% if isAdmin and isConnectedUser == false %}
+                        title="Vous ne pouvez pas supprimer le compte d'un autre administrateur"
+                        disabled
+                    {% endif %}
+                >
+                Supprimer le profil</button>
+                <hr>
+            </div>
+        {% endfor %}
+     </main>
+ {% endblock %}
