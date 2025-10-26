@@ -13,7 +13,7 @@
     <fieldset>
         <legend class="text-center mb-4">Inscription</legend>
 
-    <div class="mb-3">
+    <div id="section-inscription-login" class="mb-3">
         {{ form_label(form.login, 'Login :', {'label_attr': {'class': 'form-label'}}) }}
         <p class="form-text">Entre 4 et 20 caractères</p>
         {{ form_widget(form.login) }}
@@ -25,7 +25,7 @@
         {{ form_widget(form.plainPassword) }}
     </div>
 
-    <div class="mb-3">
+    <div id="section-inscription-email" class="mb-3">
         {{ form_label(form.adresseEmail, 'Email :', {'label_attr': {'class': 'form-label'}}) }}
         {{ form_widget(form.adresseEmail) }}
     </div>
@@ -35,7 +35,7 @@
         {{ form_widget(form.fichierPhotoProfil) }}
     </div>
 
-    <div class="d-grid">
+    <div id="section-inscription-send" class="d-grid">
         {{ form_widget(form.inscription, {'label': "S'inscrire", 'attr':{'class' : 'btn btn-primary'}}) }}
     </div>
 </fieldset>
