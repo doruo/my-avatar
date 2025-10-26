@@ -60,7 +60,6 @@ async function appendEmailMsg(available) {
 }
 
 async function updateSendButtonState(enable) {
-    console.log("ENABLE: " + enable);
     const buttonSend = document.getElementById("utilisateur_inscription");
     if (enable === false) buttonSend.setAttribute("disabled","");
     else buttonSend.removeAttribute("disabled","");
