@@ -108,7 +108,7 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
      * Returns if given login is available (free to create in database).
      */
     public function isLoginAvailable(string $login): bool{
-        $user = $this->repository->find($login);
+        $user = $this->repository->findOneBy(criteria: ['login' => $login]);
         return $user === null;
     }
     
