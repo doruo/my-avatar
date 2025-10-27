@@ -12,9 +12,19 @@ final class PictureController extends AbstractController
     public function __construct(
         private readonly PictureServiceInterface $pictureService,
     ){}
-    #[Route('/avatar/{hash}', name: 'get_picture',methods: ['GET'])]
+    #[Route('/avatar/{hash}', name: 'get_picture_hashed',methods: ['GET'])]
     public function picture(string $hash):Response{
-        return $this->pictureService->getPictureFile($this->getUser(),$hash);
+        return $this->pictureService->getPictureFileHashed($hash);
+    }
+
+    #[Route('/profilePicture/self', name: 'get_self_picture',methods: ['GET'])]
+    public function picture_self():Response{
+        // obligation d'être connecter pour cette route
+        if(!$this->isGranted('ROLE_USER')) {
+            return new Response(status: Response::HTTP_UNAUTHORIZED);
+        }
+
+        return $this->pictureService->getSelfPictureFile($this->getUser());
     }
 
 }

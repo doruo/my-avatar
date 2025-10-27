@@ -19,16 +19,24 @@ final readonly class PictureService implements PictureServiceInterface
     )
     {
     }
-    public function getPictureFile(?Utilisateur $userConnected,string $hash): BinaryFileResponse
+    private function getPictureFile(?Utilisateur $user, bool $chekingMasked): BinaryFileResponse
     {
-        $userPictured = $this->utilisateurRepository->findByHashedEmail($hash);
-        if($userPictured !== null && $userPictured->getProfilePictureName() !== null && !$userPictured->getIsPictureMasked()){
-            $fileName = $this->photo_path ."/".$userPictured->getProfilePictureName();
+        if($user !== null && $user->getProfilePictureName() !== null && (!$user->getIsPictureMasked() || !$chekingMasked)){
+            $fileName = $this->photo_path ."/".$user->getProfilePictureName();
         }else{
             $fileName = $this->photo_path . "/default/anonyme.png";
         }
 
         return new BinaryFileResponse($fileName);
+    }
+
+    public function getSelfPictureFile(?Utilisateur $userConnected): BinaryFileResponse{
+        return $this->getPictureFile($userConnected, false);
+    }
+
+    public function getPictureFileHashed(string $hash): BinaryFileResponse{
+        $userPictured = $this->utilisateurRepository->findByHashedEmail($hash);
+        return $this->getPictureFile($userPictured, true);
     }
 
     /**
