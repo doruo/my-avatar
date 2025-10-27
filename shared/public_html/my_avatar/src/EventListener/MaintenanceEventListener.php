@@ -17,12 +17,12 @@ class MaintenanceEventListener
         private bool $isMaintenance){
     }
 
+    //Si IsMaintenance, alors chaque requête sera dirigé vers maintenance.html.twig
     #[AsEventListener(event: KernelEvents::REQUEST, priority: PHP_INT_MAX - 1000)]
     public function onMaintenance(RequestEvent $event){
 
         if ($this->isMaintenance){
             $event->setResponse(new Response($this->twig->render('maintenance.html.twig'), Response::HTTP_SERVICE_UNAVAILABLE));
-            $event->stopPropagation(); // pour que les autres listeners ne soit écoutés
         }
 
     }
