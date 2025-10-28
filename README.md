@@ -91,3 +91,32 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+
+## Manuel d'utilisation
+
+Création d'un utilisateur depuis la console : 
+- php bin/console create-user "login" "mdp" "mail" "role(user/admin)"
+
+Suppression d'un utilisateur depuis la console : 
+- php bin/console delete-user "login"
+
+**Comment fonctionne le site ?**
+
+- On y accède en local depuis "localhost/my_avatar/public"
+- En appuyant sur "Inscription", on arrive sur un formulaire qui te permet de créer un utilisateur en fournissant les informations indiquées (login, mdp, image et mail).
+- En appuyant sur "Connexion", on arrive sur le formulaire de connexion qui permet à l'utilisateur de se connecter.
+
+**Lorsqu'on est connecté =>**
+
+**Pour tout les utilisateurs :** 
+
+- En appuyant sur "profile", on arrive sur la page personnel de l'utilisateur, ou il peut modifier et supprimer l'image, mettre à jour et supprimer son compte, ainsi qu'une checkbox pour masquer ou non ta photo de profil.
+
+**Pour administrateur : **
+
+- En appuyant sur "page admin", on arrive sur la page de gestion des utilisateurs, ou l'on peut supprimer tout les utilisateurs (à part les adminitrateurs), en appuyant sur "supprimer" à coté de l'utilisateur.
+
+
+## Les routes 
+
+- 
