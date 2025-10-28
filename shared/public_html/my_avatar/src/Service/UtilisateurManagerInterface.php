@@ -4,7 +4,6 @@ namespace App\Service;
 
 use App\Entity\Utilisateur;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
-use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
  * Service for handling user and CRUD operations.
@@ -55,4 +54,8 @@ interface UtilisateurManagerInterface
      * Returns if given email is available (free to create in database).
      */
     public function isEmailAvailable(string $email): bool;
+
+    public function setPictureMasked(Utilisateur $user, bool $isPictureMasked): void;
+
+    public function getAllUsers() : array;
 }

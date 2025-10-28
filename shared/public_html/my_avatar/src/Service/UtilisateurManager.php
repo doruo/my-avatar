@@ -18,7 +18,7 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
         private UtilisateurRepository                        $repository,
         private EntityManagerInterface                       $entityManager,
         private PictureServiceInterface                      $pictureService,
-        private FlashMessageHelperInterface $flashMessageHelper,
+        private FlashMessageHelperInterface                  $flashMessageHelper,
     ) {}
 
     /**
@@ -69,7 +69,7 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
     public function save(Utilisateur $user): void
     {
         $user->setHashedEmail($user->getHashedEmail()); // get hashed return the hashed value of adresseEmail, not the property
-        $this->entityManager->persist($user);
+        $this->entityManager->persist(object: $user);
         $this->flush();
     }
 
@@ -138,5 +138,16 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
     public function isEmailAvailable(string $email): bool{
         $user = $this->repository->findOneBy(criteria: ['adresseEmail' => $email]);
         return $user === null;
+    }
+
+    public function setPictureMasked(Utilisateur $user, bool $isPictureMasked): void
+    {
+        $user->setIsPictureMasked($isPictureMasked);
+        $this->save($user);
+    }
+
+    public function getAllUsers() : array {
+        /** @var Utilisateur[] */
+        return $this->repository->getAllUsers();
     }
 }

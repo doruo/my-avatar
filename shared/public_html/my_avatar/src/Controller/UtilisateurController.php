@@ -6,7 +6,6 @@ use App\Entity\Utilisateur;
 use App\Form\UtilisateurPPUpdateType;
 use App\Form\UtilisateurType;
 use App\Form\UtilisateurUpdateType;
-use App\Repository\UtilisateurRepository;
 use App\Service\FlashMessageHelperInterface;
 use App\Service\SessionServiceInterface;
 use App\Service\UtilisateurManagerInterface;
@@ -26,7 +25,6 @@ final class UtilisateurController extends AbstractController
         private readonly FlashMessageHelperInterface $flashMessageHelper,
         private readonly UtilisateurManagerInterface $utilisateurManager,
         private readonly SessionServiceInterface $sessionService,
-        private readonly UtilisateurRepository $utilisateurRepository,
     ){
     }
 
@@ -57,7 +55,7 @@ final class UtilisateurController extends AbstractController
         $form->handleRequest($request);
         if($form->isSubmitted() && $form->isValid()) {
             $this->utilisateurManager->processNewUser($utilisateur,$form["plainPassword"]->getData(),$form["fichierPhotoProfil"]->getData());
-            $this->flashMessageHelper->addFlash("success","Votre compte a bien été créé");
+            $this->addFlash("success","Votre compte a bien été créé");
 
             //On redirige vers la page suivante
             return $this->redirectToRoute('home');
@@ -205,14 +203,26 @@ final class UtilisateurController extends AbstractController
     #[IsGranted('ROLE_USER')]
     #[IsGranted('ROLE_ADMIN')]
     #[Route('/gestionUtilisateurs', name: 'gestion_utilisateurs',methods: ['GET','POST'])]
-    public function gestionUtilisateurs(Request $request) : Response
+    public function gestionUtilisateurs() : Response
     {
         /** @var Utilisateur[] */
-        $utilisateurs = $this->utilisateurRepository->getAllUsers();
+        $utilisateurs = $this->utilisateurManager->getAllUsers();
         
         return $this->render('admin/gestion.html.twig',[
             "utilisateurs" => $utilisateurs,
         ]);
+    }
+
+    #[Route('/profilePicture/privacy/{ismasked}', name: 'post_self_picture_privacy',options: ["expose" => true],methods: ['POST'])]
+    public function picture_privacy_post(string $ismasked):Response{
+        // obligation d'être connecter pour cette route
+        if(!$this->isGranted('ROLE_USER')) {
+            return new Response(status: Response::HTTP_UNAUTHORIZED);
+        }
+
+        $this->utilisateurManager->setPictureMasked($this->getUser(), boolval($ismasked));
+        $this->addFlash('success','Picture privacy changed with success');
+        return new Response('Picture privacy changed with success');
     }
 }
 
