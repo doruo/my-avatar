@@ -1,6 +1,6 @@
 # My Avatar
 
-**Lien du site web :**  
+**Lien du site web :[webinfo.iutmontp.univ-montp2.fr/~bodiguely/my-avatar/public](https://webinfo.iutmontp.univ-montp2.fr/~bodiguely/my-avatar/public/)**  
 
 ## Manuel d'utilisation
 
