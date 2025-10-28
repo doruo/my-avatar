@@ -56,7 +56,7 @@ final class UtilisateurController extends AbstractController
         $form->handleRequest($request);
         if($form->isSubmitted() && $form->isValid()) {
             $this->utilisateurManager->processNewUser($utilisateur,$form["plainPassword"]->getData(),$form["fichierPhotoProfil"]->getData());
-            $this->flashMessageHelper->addFlash("success","Votre compte a bien été créé");
+            $this->addFlash("success","Votre compte a bien été créé");
 
             //On redirige vers la page suivante
             return $this->redirectToRoute('home');
@@ -150,7 +150,7 @@ final class UtilisateurController extends AbstractController
     #[IsGranted('ROLE_USER')]
     #[IsGranted('ROLE_ADMIN')]
     #[Route('/gestionUtilisateurs', name: 'gestion_utilisateurs',methods: ['GET','POST'])]
-    public function gestionUtilisateurs(Request $request) : Response
+    public function gestionUtilisateurs() : Response
     {
         /** @var Utilisateur[] */
         $utilisateurs = $this->utilisateurRepository->getAllUsers();

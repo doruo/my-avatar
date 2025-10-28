@@ -5,6 +5,7 @@ namespace App\Service;
 use App\Entity\Utilisateur;
 use App\Repository\UtilisateurRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\BrowserKit\Response;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -52,5 +53,10 @@ final readonly class PictureService implements PictureServiceInterface
             //On met à jour l'attribut "nomPhotoProfil" de l'utilisateur
             $user->setProfilePictureName($fileName);
         }
+    }
+
+    public function setPictureMasked(Utilisateur $user, bool $isPictureMasked): void
+    {
+        $user->setIsPictureMasked($isPictureMasked);
     }
 }
