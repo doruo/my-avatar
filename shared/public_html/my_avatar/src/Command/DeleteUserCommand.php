@@ -8,7 +8,6 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
@@ -38,9 +37,7 @@ class DeleteUserCommand extends Command
         $utilisateur = $this->utilisateurRepository->findOneBy(['login' => $login]);
 
         try{
-
             $this->utilisateurManager->delete($utilisateur);
-
             $io->success('L\'utilisateur a bien été supprimé. --help pour en savoir plus sur la commande.');
 
             return Command::SUCCESS;
