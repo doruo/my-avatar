@@ -3,7 +3,7 @@
 ## Manuel d'utilisation
 
 **Mode maintenance**
-- Pour activer le mode maintenance, il faut changer la variable **MAINTENANCEE_MODE** à 1, pour désactiver il faudra la mettre à 0.
+- Pour activer le mode maintenance, il faut changer la variable `MAINTENANCEE_MODE` à 1, pour désactiver il faudra la mettre à 0.
 
 **Création d'un utilisateur depuis la console :**
 - php bin/console create-user `login`, `mdp`, `mail`, `role(user/admin)`
