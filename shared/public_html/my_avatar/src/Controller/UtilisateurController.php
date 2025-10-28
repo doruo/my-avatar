@@ -128,13 +128,12 @@ final class UtilisateurController extends AbstractController
     {
         $this->utilisateurManager->delete($user);
 
-        $this->addFlash("success","User deleted successfully.");
-
         if ($this->getUser()->getUserIdentifier() === $user->getUserIdentifier()) {
             $this->sessionService->end($request->getSession());
             $deletedLoggedInUser_HTTP_CODE = 230;
             return new Response('User deleted successfully.', $deletedLoggedInUser_HTTP_CODE);
         }
+        $this->addFlash("success","User deleted successfully.");
 
         return new Response('User deleted successfully.');
     }
