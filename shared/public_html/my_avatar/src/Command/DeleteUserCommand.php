@@ -36,6 +36,11 @@ class DeleteUserCommand extends Command
 
         $utilisateur = $this->utilisateurRepository->findOneBy(['login' => $login]);
 
+        if ($utilisateur === null) {
+            $io->error("Cet utilisateur n'existe pas.");
+            return Command::FAILURE;
+        }
+
         try{
             $this->utilisateurManager->delete($utilisateur);
             $io->success('L\'utilisateur a bien été supprimé. --help pour en savoir plus sur la commande.');
