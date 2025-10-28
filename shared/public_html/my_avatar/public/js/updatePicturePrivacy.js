@@ -10,7 +10,7 @@ async function updatePicturePrivacy(event, isMasked){
         headers.append("Content-Type", "application/json");
         try {
             const url = Routing.generate('post_self_picture_privacy', {"ismasked": isMasked});
-            const response = await fetch(url, {method: "POST", headers: headers});
+            await fetch(url, {method: "POST", headers: headers});
         } catch (e){
             console.error(e);
         }

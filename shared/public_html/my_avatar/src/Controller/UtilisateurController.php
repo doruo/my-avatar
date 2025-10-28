@@ -221,7 +221,6 @@ final class UtilisateurController extends AbstractController
         }
 
         $this->utilisateurManager->setPictureMasked($this->getUser(), boolval($ismasked));
-        $this->addFlash('success','Picture privacy changed with success');
         return new Response('Picture privacy changed with success');
     }
 }
