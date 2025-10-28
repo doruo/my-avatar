@@ -14,20 +14,12 @@ async function deleteAccount(event){
 
         const url = Routing.generate('user_delete', {"login": login});
         const response = await fetch(url, {method: "DELETE", headers: headers});
-        console.log(url)
 
-        const deletedLoggedInUser = response.status === 230;
-        const success = deletedLoggedInUser || response.status === 200;
-
-
+        const success = response.status === 200;
 
         if (success) {
+            location.reload()
             console.log("User deleted.");
-            if (deletedLoggedInUser)
-                location.href = '/my_avatar/public/';
-            else {
-                location.href = '/my_avatar/public/gestionUtilisateurs';
-            }
         } else {
             console.log("Error : User not deleted.");
         }
