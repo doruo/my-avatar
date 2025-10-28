@@ -15,4 +15,6 @@ interface PictureServiceInterface
 
     public function getPictureFileHashed(string $hash): BinaryFileResponse;
     public function setPictureFile(Utilisateur $user, ?UploadedFile $photoFile): void;
+
+    public function deletePictureFile(?Utilisateur $user): bool;
 }
