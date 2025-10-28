@@ -3,23 +3,40 @@
 namespace App\Service;
 
 use App\Entity\Utilisateur;
+use App\Repository\UtilisateurRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
+use function Symfony\Component\Translation\t;
 
 final readonly class PictureService implements PictureServiceInterface
 {
     public function __construct(
         //Injection du paramètre dossier_photo_profil
         #[Autowire('%dossier_photo_profil%')] private string $photo_path,
+        private UtilisateurRepository $utilisateurRepository
     )
     {
     }
-    public function getPictureFile(string $hash): BinaryFileResponse
+    private function getPictureFile(?Utilisateur $user, bool $chekingMasked): BinaryFileResponse
     {
-        // TODO: Verify if private/user is the current one -> fetch user -> verify hash integrity -> return picture
-        $fileName = "";
+        if($user !== null && $user->getProfilePictureName() !== null && (!$user->getIsPictureMasked() || !$chekingMasked)){
+            $fileName = $this->photo_path ."/".$user->getProfilePictureName();
+        }else{
+            $fileName = $this->photo_path . "/default/anonyme.png";
+        }
+
         return new BinaryFileResponse($fileName);
+    }
+
+    public function getSelfPictureFile(?Utilisateur $userConnected): BinaryFileResponse{
+        return $this->getPictureFile($userConnected, false);
+    }
+
+    public function getPictureFileHashed(string $hash): BinaryFileResponse{
+        $userPictured = $this->utilisateurRepository->findByHashedEmail($hash);
+        return $this->getPictureFile($userPictured, true);
     }
 
     /**

@@ -23,12 +23,12 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
     */
     public function processNewUser(Utilisateur $user, ?string $plainPassword, ?UploadedFile $photoFile): void
     {
+        $user->setIsPictureMasked(false);
         //On chiffre le mot de passe
         $this->encodePassword($user, $plainPassword);
         //On sauvegarde (et on déplace) l'image de profil
         $this->pictureService->setPictureFile($user, $photoFile);
         $this->save($user);
-        $this->flashMessageHelper->addFlash("success","Votre compte a bien été créé");
     }
 
     public function processExistingUser(Utilisateur $user, ?string $previousPassword, ?string $newPassword): bool
@@ -49,6 +49,7 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
      */
     public function save(Utilisateur $user): void
     {
+        $user->setHashedEmail($user->getHashedEmail()); // get hashed return the hashed value of adresseEmail, not the property
         $this->entityManager->persist($user);
         $this->flush();
     }

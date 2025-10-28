@@ -33,4 +33,12 @@ class UtilisateurRepository extends ServiceEntityRepository implements PasswordU
         $this->getEntityManager()->flush();
     }
 
+
+
+    public function findByHashedEmail(string $HashedEmail): ?Utilisateur
+    {
+        return $this->findOneBy(['hashedEmail' => $HashedEmail]);
+
+    }
+
 }
