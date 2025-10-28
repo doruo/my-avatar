@@ -27,16 +27,17 @@ class CreateUserCommand extends Command
     protected function configure(): void
     {
         $this
-            ->addArgument('login', InputArgument::OPTIONAL, 'Login de l\'utilisateur')
-            ->addArgument('plainpassword', InputArgument::OPTIONAL, 'Mot de passe de l\'utilisateur')
-            ->addArgument('adresse_email', InputArgument::OPTIONAL, 'Adresse mail de l\'utilisateur')
-            ->addArgument('role', InputArgument::OPTIONAL, 'rôle de l\'utilisateur')
+            ->addArgument('login', InputArgument::REQUIRED, 'Login de l\'utilisateur')
+            ->addArgument('plainpassword', InputArgument::REQUIRED, 'Mot de passe de l\'utilisateur')
+            ->addArgument('adresse_email', InputArgument::REQUIRED, 'Adresse mail de l\'utilisateur')
+            ->addArgument('role', InputArgument::REQUIRED, 'rôle de l\'utilisateur')
         ;
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
+
         $login = $input->getArgument('login');
         $plainpassword = $input->getArgument('plainpassword');
         $mail = $input->getArgument('adresse_email');
