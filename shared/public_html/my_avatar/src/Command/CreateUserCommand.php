@@ -11,6 +11,7 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[AsCommand(
     name: 'create-user',
@@ -18,7 +19,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 )]
 class CreateUserCommand extends Command
 {
-    public function __construct(private UtilisateurManagerInterface $utilisateurManager)
+    public function __construct(private UtilisateurManagerInterface $utilisateurManager, private ValidatorInterface $validator)
     {
         parent::__construct();
     }
@@ -54,8 +55,18 @@ class CreateUserCommand extends Command
         $utilisateur->setLogin($login);
         $utilisateur->setAdresseEmail($mail);
 
+        $errors = $this->validator->validate($utilisateur);
+
+        // si une des règles n'est pas respecté (ex : login < 4)
+        if (count($errors) > 0) {
+            foreach ($errors as $error) {
+                $io->error($error->getMessage());
+            }
+            return self::FAILURE;
+        }
+
         try {
-            $this->utilisateurManager->processNewUser($utilisateur,$plainpassword,null);
+            $this->utilisateurManager->processNewUserConsole($utilisateur,$plainpassword,null);
             $io->success('L\'utilisateur a bien été créé ! --help si tu veux en savoir plus');
             return Command::SUCCESS;
         } catch (Exception $e){

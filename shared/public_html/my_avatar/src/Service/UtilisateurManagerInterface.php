@@ -13,6 +13,7 @@ interface UtilisateurManagerInterface {
      * @param ?UploadedFile $photoFile
      */
     function processNewUser(Utilisateur $user, ?string $plainPassword, ?UploadedFile $photoFile): void;
+    function processNewUserConsole(Utilisateur $user, ?string $plainPassword, ?UploadedFile $photoFile): void;
     public function processExistingUser(Utilisateur $user, ?string $previousPassword, ?string $newPassword): bool;
     /**
      * Save (or update if existing) user in database.

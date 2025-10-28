@@ -32,6 +32,22 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
         $this->flashMessageHelper->addFlash("success","Votre compte a bien été créé");
     }
 
+    /**
+     * Réalise toutes les opérations nécessaires avant l'enregistrement en base d'un nouvel utilisateur, après soumissions du formulaire (hachage du mot de passe, sauvegarde de la photo de profil...)
+     * @param Utilisateur $user
+     * @param ?string $plainPassword
+     * @param ?UploadedFile $photoFile
+     */
+    public function processNewUserConsole(Utilisateur $user, ?string $plainPassword, ?UploadedFile $photoFile): void
+    {
+        $user->setIsPictureMasked(false);
+        //On chiffre le mot de passe
+        $this->encodePassword($user, $plainPassword);
+        //On sauvegarde (et on déplace) l'image de profil
+        $this->pictureService->setPictureFile($user, $photoFile);
+        $this->save($user);
+    }
+
     public function processExistingUser(Utilisateur $user, ?string $previousPassword, ?string $newPassword): bool
     {
         if(!$this->passwordHasher->isPasswordValid($user, $previousPassword)) {
