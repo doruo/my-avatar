@@ -25,7 +25,7 @@
 
 `Pour administrateur`
 
-- En appuyant sur `page admin`, on arrive sur la page de gestion des utilisateurs, ou l'on peut supprimer tout les utilisateurs (à part les adminitrateurs), en appuyant sur "supprimer" à coté de l'utilisateur.
+- En appuyant sur `page admin`, on arrive sur la page de gestion des utilisateurs, ou l'on peut supprimer tout les utilisateurs (à part les adminitrateurs), en appuyant sur `supprimer` à coté de l'utilisateur.
 
 ## Les routes 
 
