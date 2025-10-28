@@ -1,6 +1,6 @@
 # My Avatar
 
-**Lien du site web : **  
+**Lien du site web :**  
 
 ## Manuel d'utilisation
 
@@ -55,6 +55,8 @@ Redirige automatiquement vers la route `home`.
 - `/avatar/{hash}` (get_picture_hashed) : Retourne l’image de profil associée à un hash spécifique.
 
 - `/profilePicture/self` (get_self_picture) : Retourne la photo de profil de l’utilisateur actuellement connecté (accès refusé si non connecté).
+
+- `/profilePicture/privacy{isMasked}` (post_self_picturee_privacy) : Permet de changer la visibilité de l'utilisateur.
 
 ## Investissement
 
