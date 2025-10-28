@@ -56,11 +56,11 @@ Redirige automatiquement vers la route `home`.
 
 ## Investissement
 
-- `Hicham` : supprimer utilisateur depuis page perso, commande supprimer utilisateur (DeleteUserCommand et plainPasswordDTO) et créer utilisateur (CreateUserCommand), mode maintenance (MaintenanceEventListener) => **25%**
-- `Matteo` : Gestion des images, modifier un utilisateur, inscription et connexion utilisateur, services et interface (utilisateur manager interface, utilisateur manager, picture service, picture service interface) => **25%**
-- `Marc` : connexion et inscription utilisateur, structure page perso (route, template etc), vérification en direct avec AJAX (login et mail), services et interfaces (utilisateur manager, message flash helper, AuthentificationEventListner)
+- `Hicham FERHANI` : supprimer utilisateur depuis page perso, commande supprimer utilisateur (DeleteUserCommand et plainPasswordDTO) et créer utilisateur (CreateUserCommand), mode maintenance (MaintenanceEventListener) => **25%**
+- `Matteo BENHALIMA` : Gestion des images, modifier un utilisateur, inscription et connexion utilisateur, services et interface (utilisateur manager interface, utilisateur manager, picture service, picture service interface) => **25%**
+- `Marc HAYE` : connexion et inscription utilisateur, structure page perso (route, template etc), vérification en direct avec AJAX (login et mail), services et interfaces (utilisateur manager, message flash helper, AuthentificationEventListner)
  => **25%**
-- `Yann` : Setup docker et symphony, Page admin => **25%**
+- `Yann BODIGUEL` : Setup docker et symphony, Page admin => **25%**
 
 ## Précisions supplémentaires
 - Le mode maintenance doit être tester en local.
