@@ -29,7 +29,30 @@
 
 ## Les routes 
 
-- 
+- `/` (default) : 
+Redirige automatiquement vers la route `home`.
+
+- `/accueil` (home) : Affiche la page d’accueil du site.
+
+- `/inscription` (user_inscription) : Gère l’inscription d’un nouvel utilisateur (formulaire, validation, création de compte) et redirige vers l’accueil si déjà connecté.
+
+- `/connexion` (user_connexion) : Affiche le formulaire de connexion et redirige vers l’accueil si l’utilisateur est déjà connecté.
+
+- `/update` (user_update) : Permet à un utilisateur connecté de mettre à jour ses informations (mot de passe, profil) via un formulaire.
+
+- `/profil` (user_page) : Affiche la page personnelle de l’utilisateur connecté (accès refusé si non connecté).
+
+- `/profil/delete/{login}` (user_delete) : Supprime un utilisateur (accès réservé à l’utilisateur concerné ou à un admin) et termine la session si c’est l’utilisateur actuel.
+
+- `/avatar/available/login/{login}` (available_login) : Vérifie si un login est disponible (retourne un JSON avec `true`/`false`).
+
+- `/avatar/available/email/{email}` (available_email) : Vérifie si un email est disponible (retourne un JSON avec `true`/`false`).
+
+- `/gestionUtilisateurs` (gestion_utilisateurs) : Affiche la liste de tous les utilisateurs (réservé aux admins).
+
+- `/avatar/{hash}` (get_picture_hashed) : Retourne l’image de profil associée à un hash spécifique.
+
+- `/profilePicture/self` (get_self_picture) : Retourne la photo de profil de l’utilisateur actuellement connecté (accès refusé si non connecté).
 
 ## Investissement
 
