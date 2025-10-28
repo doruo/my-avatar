@@ -2,6 +2,7 @@
 
 namespace App\Command;
 
+use App\DTO\PlainPasswordDTO;
 use App\Entity\Utilisateur;
 use App\Service\UtilisateurManagerInterface;
 use Symfony\Component\Config\Definition\Exception\Exception;
@@ -39,7 +40,8 @@ class CreateUserCommand extends Command
         $io = new SymfonyStyle($input, $output);
 
         $login = $input->getArgument('login');
-        $plainpassword = $input->getArgument('plainpassword');
+        $dto = new PlainPasswordDTO();
+        $dto->plainPassword = $input->getArgument('plainpassword');
         $mail = $input->getArgument('adresse_email');
         $role = $input->getArgument('role');
 
@@ -56,18 +58,27 @@ class CreateUserCommand extends Command
         $utilisateur->setLogin($login);
         $utilisateur->setAdresseEmail($mail);
 
+        $errorsDTO = $this->validator->validate($dto);
         $errors = $this->validator->validate($utilisateur);
 
         // si une des règles n'est pas respecté (ex : login < 4)
-        if (count($errors) > 0) {
-            foreach ($errors as $error) {
-                $io->error($error->getMessage());
+
+        if ($errors->count() > 0 || $errorsDTO->count() > 0) {
+            if ($errorsDTO->count() > 0) {
+                foreach ($errorsDTO as $error) {
+                    $io->error($error->getMessage());
+                }
+            }
+            if ($errors->count() > 0) {
+                foreach ($errors as $error) {
+                    $io->error($error->getMessage());
+                }
             }
             return self::FAILURE;
         }
 
         try {
-            $this->utilisateurManager->processNewUser($utilisateur,$plainpassword,null);
+            $this->utilisateurManager->processNewUser($utilisateur,$dto->plainPassword,null);
             $io->success('L\'utilisateur a bien été créé ! --help si tu veux en savoir plus');
             return Command::SUCCESS;
         } catch (Exception $e){
