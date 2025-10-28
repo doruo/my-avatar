@@ -6,16 +6,18 @@ use App\Entity\Utilisateur;
 use App\Form\UtilisateurPPUpdateType;
 use App\Form\UtilisateurType;
 use App\Form\UtilisateurUpdateType;
+use App\Repository\UtilisateurRepository;
 use App\Service\FlashMessageHelperInterface;
 use App\Service\SessionServiceInterface;
 use App\Service\UtilisateurManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
+use Symfony\Component\ExpressionLanguage\Expression;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 final class UtilisateurController extends AbstractController
 {
@@ -23,7 +25,8 @@ final class UtilisateurController extends AbstractController
     public function __construct(
         private readonly FlashMessageHelperInterface $flashMessageHelper,
         private readonly UtilisateurManagerInterface $utilisateurManager,
-        private readonly SessionServiceInterface $sessionService
+        private readonly SessionServiceInterface $sessionService,
+        private readonly UtilisateurRepository $utilisateurRepository,
     ){
     }
 
@@ -54,15 +57,15 @@ final class UtilisateurController extends AbstractController
         $form->handleRequest($request);
         if($form->isSubmitted() && $form->isValid()) {
             $this->utilisateurManager->processNewUser($utilisateur,$form["plainPassword"]->getData(),$form["fichierPhotoProfil"]->getData());
+            $this->flashMessageHelper->addFlash("success","Votre compte a bien été créé");
 
             //On redirige vers la page suivante
             return $this->redirectToRoute('home');
         }
         $this->flashMessageHelper->addFormErrorsAsFlash($form);
-
         return $this->render('utilisateur/inscription.html.twig',["form"=>$form]);
     }
-
+    
     #[Route('/connexion', name: 'user_connexion', methods: ['GET','POST'])]
     public function connexion(AuthenticationUtils $authenticationUtils): Response
     {
@@ -162,20 +165,54 @@ final class UtilisateurController extends AbstractController
         return $this->redirectToRoute("user_page");
     }
 
+    #[IsGranted(
+        attribute: new Expression("
+            is_granted('ROLE_USER')
+            &&
+            user.getUserIdentifier() === subject.getUserIdentifier()
+            ||
+            is_granted('ROLE_ADMIN')
+            &&
+            'ROLE_ADMIN' not in subject.getRoles()
+        "),
+        subject: "user",
+    )]
     #[Route('/profil/delete/{login}', name: 'user_delete', options: ["expose" => true], methods: ['DELETE'])]
     public function delete(Request $request, ?Utilisateur $user) :  Response
     {
-        $this->denyAccessUnlessGranted('ROLE_USER');
-
         $this->utilisateurManager->delete($user);
-        $this->sessionService->end($request->getSession());
 
-
+        if ($this->getUser()->getUserIdentifier() === $user->getUserIdentifier()) {
+            $this->sessionService->end($request->getSession());
+        }
         $this->addFlash("success","User deleted successfully.");
 
         return new Response('User deleted successfully.');
     }
 
+    #[Route('/avatar/available/login/{login}', name: 'available_login', options: ["expose" => true], methods: ['GET'])]
+    public function isLoginAvailable(string $login) :  JsonResponse {
+        $isavailable = $this->utilisateurManager->isLoginAvailable($login);
+        return new JsonResponse(['available' => $isavailable]);
+    }
 
+    #[Route('/avatar/available/email/{email}', name: 'available_email', options: ["expose" => true], methods: ['GET'])]
+    public function isEmailAvailable(string $email) :  JsonResponse {
+        $isavailable = $this->utilisateurManager->isEmailAvailable($email);
+        return new JsonResponse(['available' => $isavailable]);
+    }
+
+    #[IsGranted('ROLE_USER')]
+    #[IsGranted('ROLE_ADMIN')]
+    #[Route('/gestionUtilisateurs', name: 'gestion_utilisateurs',methods: ['GET','POST'])]
+    public function gestionUtilisateurs(Request $request) : Response
+    {
+        /** @var Utilisateur[] */
+        $utilisateurs = $this->utilisateurRepository->getAllUsers();
+        
+        return $this->render('admin/gestion.html.twig',[
+            "utilisateurs" => $utilisateurs,
+        ]);
+    }
 }
 

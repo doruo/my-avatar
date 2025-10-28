@@ -31,7 +31,7 @@
              {{ form_end(form) }}
              <button id="deletePP" type="button" class="text-black text-decoration-none p-1 me-3 border border-dark">Supprimer l'image</button>
              <a href="{{ path('user_update') }}" class="text-black text-decoration-none p-1 me-3 border border-dark">Mettre à jour votre profil</a>
-             <button id="deleteAccount" data-login-user={{ app.user.login }} type="button" class="text-black text-decoration-none p-1 me-3 border border-dark">Supprimer votre profil</button>
+             <button data-login-user={{ app.user.login }} type="button" class="deleteAccount text-black text-decoration-none p-1 me-3 border border-dark">Supprimer votre profil</button>
          </div>
      </main>
  {% endblock %}

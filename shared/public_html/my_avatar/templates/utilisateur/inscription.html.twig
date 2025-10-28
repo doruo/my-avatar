@@ -2,15 +2,26 @@
 
 {% block page_title %}My Avatar - Inscription{% endblock %}
 
+{% block javascript %}
+    <script defer src="{{ asset('bundles/fosjsrouting/js/router.js') }}"></script>
+    <script defer src="{{ path('fos_js_routing_js', { callback: 'fos.Router.setData' }) }}"></script>
+    <script defer type="text/javascript" src="{{asset('js/verifyUser.js')}}"></script>
+{% endblock %}
+
 {% block page_content %}
     {{ form_start(form, {'attr': {'class': 'mx-auto mt-4 p-4 border rounded shadow-sm bg-light', 'style': 'max-width:600px;'}}) }}
     <fieldset>
         <legend class="text-center mb-4">Inscription</legend>
 
-    <div class="mb-3">
+    <div id="section-inscription-login" class="mb-3">
         {{ form_label(form.login, 'Login :', {'label_attr': {'class': 'form-label'}}) }}
         <p class="form-text">Entre 4 et 20 caractères</p>
         {{ form_widget(form.login) }}
+    </div>
+
+    <div id="section-inscription-email" class="mb-3">
+        {{ form_label(form.adresseEmail, 'Email :', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.adresseEmail) }}
     </div>
 
     <div class="mb-3">
@@ -20,16 +31,11 @@
     </div>
 
     <div class="mb-3">
-        {{ form_label(form.adresseEmail, 'Email :', {'label_attr': {'class': 'form-label'}}) }}
-        {{ form_widget(form.adresseEmail) }}
-    </div>
-
-    <div class="mb-3">
         {{ form_label(form.fichierPhotoProfil, 'Photo de profil : (optionnel)', {'label_attr': {'class': 'form-label'}}) }}
         {{ form_widget(form.fichierPhotoProfil) }}
     </div>
 
-    <div class="d-grid">
+    <div id="section-inscription-send" class="d-grid">
         {{ form_widget(form.inscription, {'label': "S'inscrire", 'attr':{'class' : 'btn btn-primary'}}) }}
     </div>
 </fieldset>
