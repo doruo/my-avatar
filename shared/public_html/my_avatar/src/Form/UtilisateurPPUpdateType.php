@@ -31,6 +31,7 @@ class UtilisateurPPUpdateType extends AbstractType
                     'accept' => 'image/jpg,image/jpeg,image/png'
                 ],
                 "constraints" => [
+                    new NotBlank(message: "Vous devez fournir une image"),
                     new File(maxSize:"10M",maxSizeMessage:"Taille de fichier 10Mo dépassée.",extensions:["jpg","png","jpeg"],extensionsMessage:"Format de fichier doit etre jpg,jpeg ou png."),
                 ]
             ])

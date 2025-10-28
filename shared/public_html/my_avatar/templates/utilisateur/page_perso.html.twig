@@ -12,7 +12,7 @@
  {% block page_content %}
      <main>
          <div class="container">
-             <img src="{{ path('get_self_picture') }}" alt="rip">
+             <img src="{{ path('get_self_picture') }}" alt="Votre Image n'a pas pu être charger">
              <h2>{{ app.user.login }} </h2>
              <h3>{{ app.user.adresseEmail }} </h3>
              {{ form_start(form, {'attr': {'class': 'text-black text-decoration-none p-1 me-3 mb-5', 'style': 'max-width:600px;'}}) }}
@@ -32,7 +32,6 @@
              {{ form_end(form) }}
              <button id="deletePP" type="button" class="text-black text-decoration-none p-1 me-3 border border-dark">Supprimer l'image</button>
              <a href="{{ path('user_update') }}" class="text-black text-decoration-none p-1 me-3 border border-dark">Mettre à jour votre profil</a>
-             <a href="{{ path('user_update') }}" class="text-black text-decoration-none p-1 me-3 border border-dark">Mettre à jour votre profil</a>
              <button data-login-user={{ app.user.login }} type="button" class="deleteAccount text-black text-decoration-none p-1 me-3 border border-dark">Supprimer votre profil</button>
              <fieldset>
                 <legend>Changer visibilité de l'image:</legend>
@@ -44,9 +43,9 @@
                         {% endif %}
                     />
                     <label for="public">Public</label>
-                </div>
 
-                <div>
+                    <div>
+                </div>
                     <input type="radio" id="radio-private" name="public" value="private" 
                     {% if app.user.isPictureMasked == true %}
                         checked

@@ -2,13 +2,25 @@
 
 **Lien du site web :[webinfo.iutmontp.univ-montp2.fr/~bodiguely/my-avatar/public](https://webinfo.iutmontp.univ-montp2.fr/~bodiguely/my-avatar/public/)**  
 
+Utilisateurs déja disponibles sur le site :
+
+(admin)
+nom: admin
+mail : admin@mail.mail
+mdp : Motdepasse1
+
+(non admin)
+nom: user
+mail : user@mail.mail
+mdp : Motdepasse1
+
 ## Manuel d'utilisation
 
 **Mode maintenance**
 - Pour activer le mode maintenance, il faut changer la variable `MAINTENANCEE_MODE` à 1, pour désactiver il faudra la mettre à 0.
 
 **Création d'un utilisateur depuis la console :**
-- php bin/console create-user `login`, `mdp`, `mail`, `role(user/admin)`
+- php bin/console create-user `login` `mdp` `mail` `role(user/admin)`
 
 **Suppression d'un utilisateur depuis la console :**
 - php bin/console delete-user `login`
@@ -68,3 +80,4 @@ Redirige automatiquement vers la route `home`.
 ## Précisions supplémentaires
 - Le mode maintenance doit être tester en local.
 - Lorsque le mode maintenance est activé en dev, il y a plusieurs requêtes GET qui sont envoyés en boucle, c'est normal à cause de la toolbar de symphony, le problème n'est pas présent lorsque l'on est sur prod.
+- Il peut être necessaire de rajouter des droits au dossier `/pdp` qui contiendra toutes les photos de profils de l'application
