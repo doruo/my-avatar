@@ -1,5 +1,7 @@
 # My Avatar
 
+**Lien du site web : **  
+
 ## Manuel d'utilisation
 
 **Mode maintenance**
@@ -56,10 +58,9 @@ Redirige automatiquement vers la route `home`.
 
 ## Investissement
 
-- `Hicham FERHANI` : supprimer utilisateur depuis page perso, commande supprimer utilisateur (DeleteUserCommand et plainPasswordDTO) et créer utilisateur (CreateUserCommand), mode maintenance (MaintenanceEventListener) => **25%**
+- `Hicham FERHANI` : supprimer utilisateur depuis page perso, commande supprimer utilisateur (DeleteUserCommand et plainPasswordDTO`) et créer utilisateur (CreateUserCommand), mode maintenance (MaintenanceEventListener) => **25%**
 - `Matteo BENHALIMA` : Gestion des images, modifier un utilisateur, inscription et connexion utilisateur, services et interface (utilisateur manager interface, utilisateur manager, picture service, picture service interface) => **25%**
-- `Marc HAYE` : connexion et inscription utilisateur, structure page perso (route, template etc), vérification en direct avec AJAX (login et mail), services et interfaces (utilisateur manager, message flash helper, AuthentificationEventListner)
- => **25%**
+- `Marc HAYE` : connexion et inscription utilisateur, structure page perso (route, template etc), vérification en direct avec AJAX (login et mail), services et interfaces (utilisateur manager, message flash helper, AuthentificationEventListner), checkbox pour masquer ou non l'avatar => **25%**
 - `Yann BODIGUEL` : Setup docker et symphony, Page admin => **25%**
 
 ## Précisions supplémentaires
