@@ -11,7 +11,6 @@ use App\Service\FormatHelperInterface;
 use App\Service\SessionServiceInterface;
 use App\Service\UtilisateurManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -130,7 +129,6 @@ final class UtilisateurController extends AbstractController
 
         if ($this->getUser()->getUserIdentifier() === $user->getUserIdentifier()) {
             $this->sessionService->end($request->getSession());
-            return new Response('User deleted successfully.');
         }
         $this->addFlash("success","User deleted successfully.");
 
