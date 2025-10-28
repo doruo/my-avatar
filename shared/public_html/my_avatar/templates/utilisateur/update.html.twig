@@ -2,6 +2,13 @@
 
 {% block page_title %}Modification{% endblock %}
 
+{% block javascript %}
+    <script defer src="{{ asset('bundles/fosjsrouting/js/router.js') }}"></script>
+    <script defer src="{{ path('fos_js_routing_js', { callback: 'fos.Router.setData' }) }}"></script>
+    <script defer type="text/javascript" src="{{asset('js/verifyUser.js')}}"></script>
+{% endblock %}
+
+
 {% block page_content %}
     {{ form_start(form, {'attr': {'class': 'mx-auto mt-4 p-4 border rounded shadow-sm bg-light', 'style': 'max-width:600px;'}}) }}
     <fieldset>
@@ -18,14 +25,14 @@
             {{ form_widget(form.newPassword) }}
         </div>
 
-        <div class="mb-3">
+        <div id="section-inscription-email" class="mb-3">
             {{ form_label(form.adresseEmail, 'Email :', {'label_attr': {'class': 'form-label'}}) }}
             {{ form_widget(form.adresseEmail) }}
         </div>
 
 
 
-        <div class="d-grid">
+        <div id="section-inscription-send" class="d-grid">
             {{ form_widget(form.update, {'label': "modifier le profil"}) }}
         </div>
     </fieldset>

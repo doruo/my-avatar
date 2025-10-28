@@ -27,16 +27,4 @@ final class PictureController extends AbstractController
 
         return $this->pictureService->getSelfPictureFile($this->getUser());
     }
-
-    #[Route('/profilePicture/self/{isMasked}', name: 'post_self_picture',methods: ['POST'])]
-    public function picture_privacy_change(bool $isMasked):Response{
-        // obligation d'être connecter pour cette route
-        if(!$this->isGranted('ROLE_USER')) {
-            return new Response(status: Response::HTTP_UNAUTHORIZED);
-        }
-
-        $this->pictureService->setPictureMasked($this->getUser(), $isMasked);
-        $this->addFlash('success','Picture privacy changed with success');
-        return new Response('Picture privacy changed with success');
-    }
 }

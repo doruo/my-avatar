@@ -4,12 +4,9 @@ namespace App\Service;
 
 use App\Entity\Utilisateur;
 use App\Repository\UtilisateurRepository;
-use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\BrowserKit\Response;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
-use function Symfony\Component\Translation\t;
 
 final readonly class PictureService implements PictureServiceInterface
 {
@@ -55,8 +52,4 @@ final readonly class PictureService implements PictureServiceInterface
         }
     }
 
-    public function setPictureMasked(Utilisateur $user, bool $isPictureMasked): void
-    {
-        $user->setIsPictureMasked($isPictureMasked);
-    }
 }

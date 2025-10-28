@@ -3,6 +3,7 @@
      <script defer src="{{ asset('bundles/fosjsrouting/js/router.js') }}"></script>
      <script defer src="{{ path('fos_js_routing_js', { callback: 'fos.Router.setData' }) }}"></script>
      <script defer type="text/javascript" src="{{asset('js/deleteAccount.js')}}"></script>
+     <script defer type="text/javascript" src="{{asset('js/updatePicturePrivacy.js')}}"></script>
 {% endblock %}
 
  {% block page_title %}My Avatar - {{ app.user.login }}{% endblock %}
@@ -16,7 +17,29 @@
              <button class="btn rounded-0 btn-link border text-black text-decoration-none p-1 me-3 border-dark">Modifier l'image</button>
              <button class="btn rounded-0 btn-link border text-black text-decoration-none p-1 me-3 border-dark">Supprimer l'image</button>
              <a href="{{ path('user_update') }}" class="text-black text-decoration-none p-1 me-3 border border-dark">Mettre à jour votre profil</a>
+             <a href="{{ path('user_update') }}" class="text-black text-decoration-none p-1 me-3 border border-dark">Mettre à jour votre profil</a>
              <button data-login-user={{ app.user.login }} type="button" class="deleteAccount text-black text-decoration-none p-1 me-3 border border-dark">Supprimer votre profil</button>
+             <fieldset>
+                <legend>Changer visibilité de l'image:</legend>
+
+                <div>
+                    <input type="radio" id="radio-public" name="public" value="public" 
+                        {% if app.user.isPictureMasked == false %}
+                            checked
+                        {% endif %}
+                    />
+                    <label for="public">Public</label>
+                </div>
+
+                <div>
+                    <input type="radio" id="radio-private" name="public" value="private" 
+                    {% if app.user.isPictureMasked == true %}
+                        checked
+                    {% endif %}
+                    />
+                    <label for="private">Privée</label>
+                </div>
+            </fieldset>  
          </div>
      </main>
  {% endblock %}
