@@ -17,13 +17,13 @@
 - En appuyant sur "Inscription", on arrive sur un formulaire qui te permet de créer un utilisateur en fournissant les informations indiquées (login, mdp, image et mail).
 - En appuyant sur "Connexion", on arrive sur le formulaire de connexion qui permet à l'utilisateur de se connecter.
 
-**Lorsqu'on est connecté =>**
+**Lorsqu'on est connecté**
 
-**Pour tout les utilisateurs :** 
+`Pour tout les utilisateurs :`
 
 - En appuyant sur "profile", on arrive sur la page personnel de l'utilisateur, ou il peut modifier et supprimer l'image, mettre à jour et supprimer son compte, ainsi qu'une checkbox pour masquer ou non ta photo de profil.
 
-**Pour administrateur :**
+`Pour administrateur :`
 
 - En appuyant sur "page admin", on arrive sur la page de gestion des utilisateurs, ou l'on peut supprimer tout les utilisateurs (à part les adminitrateurs), en appuyant sur "supprimer" à coté de l'utilisateur.
 
