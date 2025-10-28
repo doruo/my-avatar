@@ -119,11 +119,21 @@ final class UtilisateurController extends AbstractController
         $this->sessionService->end($request->getSession());
 
 
-        $this->addFlash("success","User deleted successfully.");
+        $this->addFlash("success", "User deleted successfully.");
 
         return new Response('User deleted successfully.');
     }
 
+    #[Route('/avatar/available/login/{login}', name: 'available_login', options: ["expose" => true], methods: ['GET'])]
+    public function isLoginAvailable(string $login) :  JsonResponse {
+        $isavailable = $this->utilisateurManager->isLoginAvailable($login);
+        return new JsonResponse(['available' => $isavailable]);
+    }
 
+    #[Route('/avatar/available/email/{email}', name: 'available_email', options: ["expose" => true], methods: ['GET'])]
+    public function isEmailAvailable(string $email) :  JsonResponse {
+        $isavailable = $this->utilisateurManager->isEmailAvailable($email);
+        return new JsonResponse(['available' => $isavailable]);
+    }
 }
 
