@@ -3,24 +3,33 @@
 namespace App\Service;
 
 use App\Entity\Utilisateur;
+use App\Repository\UtilisateurRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+
+/**
+ * Service for handling user and CRUD operations.
+ */
 final readonly class UtilisateurManager implements UtilisateurManagerInterface
 {
     public function __construct(
         private UserPasswordHasherInterface                  $passwordHasher,
+        private UtilisateurRepository                        $repository,
         private EntityManagerInterface                       $entityManager,
         private PictureServiceInterface                      $pictureService,
         private FlashMessageHelperInterface $flashMessageHelper,
     ) {}
 
     /**
-     * Réalise toutes les opérations nécessaires avant l'enregistrement en base d'un nouvel utilisateur, après soumissions du formulaire (hachage du mot de passe, sauvegarde de la photo de profil...)
+     * Réalise toutes les opérations nécessaires avant l'enregistrement
+     * en base d'un nouvel utilisateur,
+     * après soumissions du formulaire (hachage du mot de passe, du mail, sauvegarde de la photo de profil...)
      * @param Utilisateur $user
      * @param ?string $plainPassword
      * @param ?UploadedFile $photoFile
-    */
+     * @return void
+     */
     public function processNewUser(Utilisateur $user, ?string $plainPassword, ?UploadedFile $photoFile): void
     {
         $user->setIsPictureMasked(false);
@@ -31,6 +40,15 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
         $this->save($user);
     }
 
+    /**
+     * Réalise toutes les opérations nécessaires avant la modification
+     * en base d'un utilisateur existant,
+     * après soumissions du formulaire (hachage du mot de passe, du mail, sauvegarde d'une nouvelle photo de profil)
+     * @param Utilisateur $user
+     * @param string|null $previousPassword
+     * @param string|null $newPassword
+     * @return bool si la modification a aboutit correctement
+     */
     public function processExistingUser(Utilisateur $user, ?string $previousPassword, ?string $newPassword): bool
     {
         if(!$this->passwordHasher->isPasswordValid($user, $previousPassword)) {
@@ -46,6 +64,7 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
     /**
      * Save (or update if existing) user in database.
      * @param Utilisateur $user
+     * @return void
      */
     public function save(Utilisateur $user): void
     {
@@ -57,6 +76,7 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
     /**
      * Delete existing user in database.
      * @param Utilisateur $user
+     * @return void
      */
     public function delete(Utilisateur $user): void
     {
@@ -83,5 +103,21 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
      */
     private function flush():void {
         $this->entityManager->flush();
+    }
+
+    /**
+     * Returns if given login is available (free to create in database).
+     */
+    public function isLoginAvailable(string $login): bool{
+        $user = $this->repository->findOneBy(criteria: ['login' => $login]);
+        return $user === null;
+    }
+    
+    /**
+     * Returns if given email is available (free to create in database).
+     */
+    public function isEmailAvailable(string $email): bool{
+        $user = $this->repository->findOneBy(criteria: ['adresseEmail' => $email]);
+        return $user === null;
     }
 }
