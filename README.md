@@ -14,8 +14,8 @@
 **Comment fonctionne le site ?**
 
 - On y accède en local depuis [Lien du site](http://localhost/my_avatar/public)
-- En appuyant sur "Inscription", on arrive sur un formulaire qui te permet de créer un utilisateur en fournissant les informations indiquées (login, mdp, image et mail).
-- En appuyant sur "Connexion", on arrive sur le formulaire de connexion qui permet à l'utilisateur de se connecter.
+- En appuyant sur `Inscription`, on arrive sur un formulaire qui te permet de créer un utilisateur en fournissant les informations indiquées (login, mdp, image et mail).
+- En appuyant sur `Connexion`, on arrive sur le formulaire de connexion qui permet à l'utilisateur de se connecter.
 
 **Lorsqu'on est connecté**
 
