@@ -25,7 +25,7 @@ class DeleteUserCommand extends Command
     protected function configure(): void
     {
         $this
-            ->addArgument('login', InputArgument::OPTIONAL, 'Login de l\'utilisateur');
+            ->addArgument('login', InputArgument::REQUIRED, 'Login de l\'utilisateur');
         ;
     }
 
