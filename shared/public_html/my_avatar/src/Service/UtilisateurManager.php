@@ -84,6 +84,25 @@ final readonly class UtilisateurManager implements UtilisateurManagerInterface
         $this->flush();
     }
 
+    public function deleteProfilePicture(?Utilisateur $user): void{
+        $deletedSomething = $this->pictureService->deletePictureFile($user);
+        if($deletedSomething) {
+            $this->save($user);
+            $this->flashMessageHelper->addFlash("success","Votre image de profil a bien été supprimé !");
+        }else{
+            $this->flashMessageHelper->addFlash("error","Vous n'avez pas d'image définit !");
+
+        }
+    }
+
+    public function updateProfilePicture(?Utilisateur $user,?UploadedFile $photoFile): void{
+        $this->pictureService->deletePictureFile($user);
+        $this->pictureService->setPictureFile($user, $photoFile);
+        $this->save($user);
+        $this->flashMessageHelper->addFlash("success","Votre image de profil a bien été mise à jour !");
+    }
+
+
     /**
      * Chiffre le mot de passe puis l'affecte au champ correspondant dans la classe de l'utilisateur
      * @param Utilisateur $user

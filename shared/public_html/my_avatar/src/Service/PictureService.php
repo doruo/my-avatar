@@ -8,6 +8,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\Filesystem\Filesystem;
 use function Symfony\Component\Translation\t;
 
 final readonly class PictureService implements PictureServiceInterface
@@ -52,5 +53,24 @@ final readonly class PictureService implements PictureServiceInterface
             //On met à jour l'attribut "nomPhotoProfil" de l'utilisateur
             $user->setProfilePictureName($fileName);
         }
+    }
+
+    public function deletePictureFile(?Utilisateur $user): bool{
+        $fs = new Filesystem();
+
+        $fileName = $user->getProfilePictureName();
+
+        if ($fileName!==null) {
+            $filePath = $this->photo_path . DIRECTORY_SEPARATOR . $fileName;
+
+            if ($fs->exists($filePath)) {
+                $fs->remove($filePath);
+            }
+
+            $user->setProfilePictureName(null);
+            return true;
+        }
+        return false;
+
     }
 }
