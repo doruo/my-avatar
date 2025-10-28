@@ -94,10 +94,13 @@ If you have run out of energy or time for your project, put a note at the top of
 
 ## Manuel d'utilisation
 
-Création d'un utilisateur depuis la console : 
+** Mode maintenance **
+- Pour activer le mode maintenance, il faut changer la variable **MAINTENANCEE_MODE** à 1, pour désactiver il faudra la mettre à 0.
+
+**Création d'un utilisateur depuis la console : **
 - php bin/console create-user "login" "mdp" "mail" "role(user/admin)"
 
-Suppression d'un utilisateur depuis la console : 
+**Suppression d'un utilisateur depuis la console : **
 - php bin/console delete-user "login"
 
 **Comment fonctionne le site ?**
@@ -112,11 +115,22 @@ Suppression d'un utilisateur depuis la console :
 
 - En appuyant sur "profile", on arrive sur la page personnel de l'utilisateur, ou il peut modifier et supprimer l'image, mettre à jour et supprimer son compte, ainsi qu'une checkbox pour masquer ou non ta photo de profil.
 
-**Pour administrateur : **
+**Pour administrateur :**
 
 - En appuyant sur "page admin", on arrive sur la page de gestion des utilisateurs, ou l'on peut supprimer tout les utilisateurs (à part les adminitrateurs), en appuyant sur "supprimer" à coté de l'utilisateur.
-
 
 ## Les routes 
 
 - 
+
+## Investissement
+
+- Hicham : supprimer utilisateur depuis page perso, commande supprimer utilisateur (DeleteUserCommand et plainPasswordDTO) et créer utilisateur (CreateUserCommand), mode maintenance (MaintenanceEventListener) => 25%
+- Matteo : Gestion des images, modifier un utilisateur, inscription et connexion utilisateur, services et interface (utilisateur manager interface, utilisateur manager, picture service, picture service interface) => 25%
+- Marc : connexion et inscription utilisateur, structure page perso (route, template etc), vérification en direct avec AJAX (login et mail), services et interfaces (utilisateur manager, message flash helper, AuthentificationEventListner)
+ => 25%
+- Yann : Setup docker et symphony, Page admin => 25%
+
+##Précisions supplémentaires
+- Le mode maintenance doit être tester en local.
+- Lorsque le mode maintenance est activé en dev, il y a plusieurs requêtes GET qui sont envoyés en boucle, c'est normal à cause de la toolbar de symphony, le problème n'est pas présent lorsque l'on est sur prod.
