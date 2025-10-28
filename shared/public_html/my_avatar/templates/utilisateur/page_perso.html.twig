@@ -3,6 +3,7 @@
      <script defer src="{{ asset('bundles/fosjsrouting/js/router.js') }}"></script>
      <script defer src="{{ path('fos_js_routing_js', { callback: 'fos.Router.setData' }) }}"></script>
      <script defer type="text/javascript" src="{{asset('js/deleteAccount.js')}}"></script>
+     <script defer type="text/javascript" src="{{asset('js/deletePP.js')}}"></script>
 {% endblock %}
 
  {% block page_title %}My Avatar - {{ app.user.login }}{% endblock %}
@@ -13,8 +14,22 @@
              <img src="{{ path('get_self_picture') }}" alt="rip">
              <h2>{{ app.user.login }} </h2>
              <h3>{{ app.user.adresseEmail }} </h3>
-             <button class="btn rounded-0 btn-link border text-black text-decoration-none p-1 me-3 border-dark">Modifier l'image</button>
-             <button class="btn rounded-0 btn-link border text-black text-decoration-none p-1 me-3 border-dark">Supprimer l'image</button>
+             {{ form_start(form, {'attr': {'class': 'text-black text-decoration-none p-1 me-3 mb-5', 'style': 'max-width:600px;'}}) }}
+             <fieldset>
+
+                 <div class="mb-3">
+                     {{ form_label(form.fichierPhotoProfil, 'Modifier la photo de profil :', {'label_attr': {'class': 'form-label'}}) }}
+                     {{ form_widget(form.fichierPhotoProfil) }}
+                 </div>
+
+                 <div class="d-grid">
+                     {{ form_widget(form.modifier, {'label': "modifier l'image"}) }}
+                 </div>
+             </fieldset>
+
+             {{ form_rest(form) }}
+             {{ form_end(form) }}
+             <button id="deletePP" type="button" class="text-black text-decoration-none p-1 me-3 border border-dark">Supprimer l'image</button>
              <a href="{{ path('user_update') }}" class="text-black text-decoration-none p-1 me-3 border border-dark">Mettre à jour votre profil</a>
              <button data-login-user={{ app.user.login }} type="button" class="deleteAccount text-black text-decoration-none p-1 me-3 border border-dark">Supprimer votre profil</button>
          </div>

@@ -43,6 +43,10 @@ interface UtilisateurManagerInterface
      * @return void
      */
     public function delete(Utilisateur $user): void;
+    public function deleteProfilePicture(?Utilisateur $user): void;
+
+    public function updateProfilePicture(?Utilisateur $user,?UploadedFile $photoFile): void;
+    
     /**
      * Returns if given login is available (free to create in database).
      */
