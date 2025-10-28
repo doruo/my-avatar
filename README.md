@@ -9,7 +9,7 @@
 - php bin/console create-user "**login**" "**mdp**" "**mail**" "**role(user/admin)**"
 
 **Suppression d'un utilisateur depuis la console :**
-- php bin/console delete-user "login"
+- php bin/console delete-user "**login**"
 
 **Comment fonctionne le site ?**
 
