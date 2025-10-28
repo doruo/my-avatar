@@ -67,7 +67,7 @@ class CreateUserCommand extends Command
         }
 
         try {
-            $this->utilisateurManager->processNewUserConsole($utilisateur,$plainpassword,null);
+            $this->utilisateurManager->processNewUser($utilisateur,$plainpassword,null);
             $io->success('L\'utilisateur a bien été créé ! --help si tu veux en savoir plus');
             return Command::SUCCESS;
         } catch (Exception $e){

@@ -53,11 +53,14 @@ final class UtilisateurController extends AbstractController
         $form->handleRequest($request);
         if($form->isSubmitted() && $form->isValid()) {
             $this->utilisateurManager->processNewUser($utilisateur,$form["plainPassword"]->getData(),$form["fichierPhotoProfil"]->getData());
+            $this->flashMessageHelper->addFlash("success","Votre compte a bien été créé");
 
             //On redirige vers la page suivante
             return $this->redirectToRoute('home');
         }
+
         $this->flashMessageHelper->addFormErrorsAsFlash($form);
+
 
         return $this->render('utilisateur/inscription.html.twig',["form"=>$form]);
     }
