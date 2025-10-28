@@ -24,4 +24,8 @@ interface UtilisateurManagerInterface {
      * @param Utilisateur $user
      */
     public function delete(Utilisateur $user): void;
+
+    public function deleteProfilePicture(?Utilisateur $user): void;
+
+    public function updateProfilePicture(?Utilisateur $user,?UploadedFile $photoFile): void;
 }

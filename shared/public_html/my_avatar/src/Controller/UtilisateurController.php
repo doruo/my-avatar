@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Utilisateur;
+use App\Form\UtilisateurPPUpdateType;
 use App\Form\UtilisateurType;
 use App\Form\UtilisateurUpdateType;
 use App\Service\FlashMessageHelperInterface;
@@ -78,6 +79,14 @@ final class UtilisateurController extends AbstractController
     #[Route('/update', name: 'user_update',methods: ['GET','POST'])]
     public function update(Request $request):Response
     {
+
+        // Doit etre connecté
+        $this->denyAccessUnlessGranted('ROLE_USER');
+        // Cas utilisateur inexistant
+        if ($this->getUser() === null) {
+            $this->addFlash("error","Vous n'êtes pas connecté(e)");
+            return $this->redirectToRoute("home");
+        }
         /** @var Utilisateur $utilisateur */
         $utilisateur = $this->getUser();
         $form = $this->createForm(UtilisateurUpdateType::class,$utilisateur,['method'=>'POST','action'=>$this->generateUrl('user_update')]);
@@ -94,7 +103,7 @@ final class UtilisateurController extends AbstractController
         return $this->render('utilisateur/update.html.twig',["form"=>$form]);
     }
 
-    #[Route('/profil', name: 'user_page', methods: ['GET'])]
+    #[Route('/profil', name: 'user_page',options: ["expose" => true], methods: ['GET'])]
     public function pagePerso(): Response
     {
         // Doit etre connecté
@@ -104,7 +113,53 @@ final class UtilisateurController extends AbstractController
             $this->addFlash("error","Vous n'êtes pas connecté(e)");
             return $this->redirectToRoute("home");
         }
-        return $this->render('utilisateur/page_perso.html.twig');
+
+        $utilisateur = $this->getUser();
+        $form = $this->createForm(UtilisateurPPUpdateType::class,$utilisateur,['method'=>'PATCH','action'=>$this->generateUrl('user_update_pp')]);
+
+        return $this->render('utilisateur/page_perso.html.twig',["form"=>$form]);
+    }
+
+    #[Route('/profil/deleteProfilePicture', name: 'user_delete_pp',options: ["expose" => true], methods: ['DELETE'])]
+    public function deleteProfilePicture(): Response
+    {
+        // Doit etre connecté
+        $this->denyAccessUnlessGranted('ROLE_USER');
+        // Cas utilisateur inexistant
+        if ($this->getUser() === null) {
+            $this->addFlash("error","Vous n'êtes pas connecté(e)");
+            return $this->redirectToRoute("home");
+        }
+
+        $this->utilisateurManager->deleteProfilePicture($this->getUser());
+        return new Response('User\'s PP deleted successfully.');
+    }
+
+    #[IsGranted('ROLE_USER')]
+    #[Route('/profile/updatePP', name: 'user_update_pp',methods: ['PATCH'])]
+    public function updateProfilePicture(Request $request):Response
+    {
+
+        // Doit etre connecté
+        $this->denyAccessUnlessGranted('ROLE_USER');
+        // Cas utilisateur inexistant
+        if ($this->getUser() === null) {
+            $this->addFlash("error","Vous n'êtes pas connecté(e)");
+            return $this->redirectToRoute("home");
+        }
+        /** @var Utilisateur $utilisateur */
+        $utilisateur = $this->getUser();
+        $form = $this->createForm(UtilisateurPPUpdateType::class,$utilisateur,['method'=>'PATCH','action'=>$this->generateUrl('user_update_pp')]);
+
+        //Traitement du formulaire
+        $form->handleRequest($request);
+        if($form->isSubmitted() && $form->isValid()) {
+            $this->utilisateurManager->updateProfilePicture($utilisateur,$form["fichierPhotoProfil"]->getData());
+
+        }
+        $this->flashMessageHelper->addFormErrorsAsFlash($form);
+
+        return $this->redirectToRoute("user_page");
     }
 
     #[Route('/profil/delete/{login}', name: 'user_delete', options: ["expose" => true], methods: ['DELETE'])]
