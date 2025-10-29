@@ -78,6 +78,7 @@ Redirige automatiquement vers la route `home`.
 - `Yann BODIGUEL` : Setup docker et symphony, Page admin => **25%**
 
 ## Précisions supplémentaires
+- Le site web deployé est en mode dev car le routing JS ne fonctionne pas en mode prod pour nous.
 - Le mode maintenance doit être tester en local.
 - Lorsque le mode maintenance est activé en dev, il y a plusieurs requêtes GET qui sont envoyés en boucle, c'est normal à cause de la toolbar de symphony, le problème n'est pas présent lorsque l'on est sur prod.
 - Il peut être necessaire de rajouter des droits au dossier `/pdp` qui contiendra toutes les photos de profils de l'application
